@@ -1,0 +1,14 @@
+# Excluded presentation deck with embedded third-party video clip
+Ferrofluid_Clock.pptx
+
+# Local backups & tool caches
+backup_pre_*/
+.pcb/
+Ferrofluid_CLOCK/.history/
+firmware/test/build/
+tools/__pycache__/
+*.pyc
+*.o
+*.exe
+.DS_Store
+Thumbs.db

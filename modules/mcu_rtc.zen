@@ -1,0 +1,440 @@
+"""
+Page 4 — Microcontroller (AITRIP ESP-WROOM-32 DevKit V1 30-Pin) & Backup RTC (BM8563ESA)
+
+Architecture:
+  - Socketed ESP-WROOM-32 DevKit V1 (30-pin) powered directly on 3V3 pin from LMR51430 via JP1
+    (VIN left NC — never power USB, VIN, and 3V3 simultaneously!)
+  - +12V Sense Divider input on GPIO34 (ADC1, works with Wi-Fi active)
+  - 32-Ch Coil Shift-Register Bus (4x 74HC595D via VSPI/I2S + DMA, 100% non-strapping):
+      GPIO19 -> 33R -> SR_DATA  (DMA SER)
+      GPIO18 -> 33R -> SR_CLK   (DMA SRCLK, 12.8 MHz)
+      GPIO17 -> 33R -> SR_LATCH (RCLK, 400 kHz)
+      GPIO16 -> SR_OE_N  (/OE with external 10k pull-up to +3V3 for boot-safe OFF)
+    The 33R source-series resistors sit at the ESP32 pins: with the GPIO driver's own output
+    resistance they roughly match the ~60 Ohm bus traces (0.25 mm over the In1 GND plane), and
+    firmware lowers the pins' drive strength, so the 4-load clock and latch lines get monotonic
+    edges at every 595 (no ringing, no double-clocking).
+  - I2C Backup Clock (BM8563ESA SOIC-8):
+      GPIO21 <-> I2C_SDA (4.7k pull-up to +3V3)
+      GPIO22 ->  I2C_SCL (4.7k pull-up to +3V3)
+      GPIO23 <-  RTC_INT_N (open-drain minute-tick IRQ, 10k pull-up to +3V3)
+      Y1 32.768 kHz (12.5 pF SMD3215) + 2x 22 pF C0G load caps
+      BAT54C dual Schottky diode-OR (+3V3 / CR2032 -> RTC_VDD) prevents back-charging coin cell
+"""
+
+load("@stdlib/checks.zen", "voltage_within")
+load("../lib/lcsc.zen", "lcsc_component")
+
+V3V3 = io(Power(voltage="3.33V"))
+GND = io(Ground)
+V12_SENSE = io(Net)
+
+# Shift-register control bus to Phase 3 32-ch coil drivers (4x 74HC595D)
+SR_DATA = io(Net)
+SR_CLK = io(Net)
+SR_LATCH = io(Net)
+SR_OE_N = io(Net)
+
+# Verify logic supply rail stays strictly inside ESP32-WROOM-32 (3.0V-3.6V) & BM8563 (1.8V-5.5V) limits
+voltage_within("3.0V to 3.6V", name="mcu_rtc_v3v3_range")(V3V3)
+
+# ESP32 side of the source-series terminated shift-register lines
+SR_DATA_MCU = Net("SR_DATA_MCU")
+SR_CLK_MCU = Net("SR_CLK_MCU")
+SR_LATCH_MCU = Net("SR_LATCH_MCU")
+
+# Internal RTC nets
+I2C_SDA = Net("I2C_SDA")
+I2C_SCL = Net("I2C_SCL")
+RTC_INT_N = Net("RTC_INT_N")
+RTC_OSCI = Net("RTC_OSCI")
+RTC_OSCO = Net("RTC_OSCO")
+VBAT_CR2032 = Net("VBAT_CR2032")
+RTC_VDD = Power("RTC_VDD", voltage="3.0V")
+
+# Programming & expansion header nets
+ESP_EN = Net("ESP_EN")
+PROG_EN = Net("PROG_EN")
+UART_TX0 = Net("UART_TX0")
+UART_RX0 = Net("UART_RX0")
+GPIO32 = Net("GPIO32")
+GPIO33 = Net("GPIO33")
+GPIO25 = Net("GPIO25")
+GPIO27 = Net("GPIO27")
+GPIO14 = Net("GPIO14")
+GPIO13 = Net("GPIO13")
+GPIO4 = Net("GPIO4")
+GPIO35 = Net("GPIO35")
+GPIO36 = Net("GPIO36")
+GPIO39 = Net("GPIO39")
+
+# ---------------------------------------------------------------------------
+# 1. Socketed AITRIP ESP-WROOM-32 DevKit V1 (30-Pin)
+#    Mounted on 2x 1x15P 2.54mm female headers (C46595979); VIN intentionally NC.
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="U_ESP32",
+    prefix="U",
+    symbol_name="U_MCU_ESP32_DevKit_V1_30Pin_Socket",
+    footprint_file="ESP32_DevKit_V1_30Pin_Socket.kicad_mod",
+    mpn="ESP-WROOM-32-DevKit-V1-30P",
+    manufacturer="AITRIP",
+    lcsc="SOCKET-C46595979",
+    value="ESP32-DevKit-V1-30P",
+    pins={
+        "EN": ESP_EN,
+        "VP/GPIO36": GPIO36,
+        "VN/GPIO39": GPIO39,
+        "GPIO34": V12_SENSE,
+        "GPIO35": GPIO35,
+        "GPIO32": GPIO32,
+        "GPIO33": GPIO33,
+        "GPIO25": GPIO25,
+        "GPIO26": NotConnected(),  # Reserved for optional coil-rail kill switch
+        "GPIO27": GPIO27,
+        "GPIO14": GPIO14,
+        "GPIO12": NotConnected(),  # Strapping pin (MTDI)
+        "GPIO13": GPIO13,
+        "GND": GND,
+        "VIN": NotConnected(),  # Powered via 3V3 pin (JP1) only!
+        "3V3": V3V3,
+        "GPIO15": NotConnected(),  # Strapping pin (MTDO)
+        "GPIO2": NotConnected(),  # Strapping pin / onboard LED
+        "GPIO4": GPIO4,
+        "RX2/GPIO16": SR_OE_N,
+        "TX2/GPIO17": SR_LATCH_MCU,
+        "GPIO5": NotConnected(),  # Strapping pin
+        "GPIO18": SR_CLK_MCU,
+        "GPIO19": SR_DATA_MCU,
+        "GPIO21": I2C_SDA,
+        "RX0/GPIO3": UART_RX0,
+        "TX0/GPIO1": UART_TX0,
+        "GPIO22": I2C_SCL,
+        "GPIO23": RTC_INT_N,
+    },
+)
+
+# Local 3V3 HF bypass right beside DevKit pin 16 (3V3)
+lcsc_component(
+    name="C_ESP_3V3",
+    prefix="C",
+    symbol_name="C_100nF_50V_X7R_0805_Basic_C49678",
+    footprint_file="C0805.kicad_mod",
+    mpn="CC0805KRX7R9BB104",
+    manufacturer="YAGEO",
+    lcsc="C49678",
+    value="100nF 50V",
+    pins={
+        "1": V3V3,
+        "2": GND,
+    },
+)
+
+# Source-series termination (33 Ohm 0805) for the 12.8 MHz shift-register bus, at the ESP32 pins
+lcsc_component(
+    name="R_SR_DATA",
+    prefix="R",
+    symbol_name="R_33R_1%_0805_Basic_C17634",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F330JT5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C17634",
+    value="33R 1%",
+    pins={
+        "1": SR_DATA_MCU,
+        "2": SR_DATA,
+    },
+)
+
+lcsc_component(
+    name="R_SR_CLK",
+    prefix="R",
+    symbol_name="R_33R_1%_0805_Basic_C17634",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F330JT5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C17634",
+    value="33R 1%",
+    pins={
+        "1": SR_CLK_MCU,
+        "2": SR_CLK,
+    },
+)
+
+lcsc_component(
+    name="R_SR_LATCH",
+    prefix="R",
+    symbol_name="R_33R_1%_0805_Basic_C17634",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F330JT5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C17634",
+    value="33R 1%",
+    pins={
+        "1": SR_LATCH_MCU,
+        "2": SR_LATCH,
+    },
+)
+
+# Boot-safety pull-up on 74HC595 /OE (keeps all 32 coils OFF across boot & reset)
+lcsc_component(
+    name="R_OE_PU",
+    prefix="R",
+    symbol_name="R_10k_1%_0805_Basic_C17414",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F1002T5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C17414",
+    value="10k 1%",
+    pins={
+        "1": V3V3,
+        "2": SR_OE_N,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# 2. Backup Real-Time Clock (BM8563ESA SOIC-8) + 32.768 kHz Crystal
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="U_RTC",
+    prefix="U",
+    symbol_name="U_RTC_BM8563ESA_SOIC8_C269877",
+    footprint_file="SOIC-8_3.9x4.9mm_P1.27mm.kicad_mod",
+    mpn="BM8563ESA",
+    manufacturer="NXP/Generic",
+    lcsc="C269877",
+    value="BM8563ESA",
+    pins={
+        "OSCI": RTC_OSCI,
+        "OSCO": RTC_OSCO,
+        "~{INT}": RTC_INT_N,
+        "VSS": GND,
+        "SDA": I2C_SDA,
+        "SCL": I2C_SCL,
+        "CLKO": NotConnected(),
+        "VDD": RTC_VDD,
+    },
+)
+
+lcsc_component(
+    name="Y_RTC",
+    prefix="Y",
+    symbol_name="Y_32.768kHz_12.5pF_SMD3215_Basic_C32346",
+    footprint_file="Crystal_SMD_3215-2Pin_3.2x1.5mm.kicad_mod",
+    mpn="Q13FC13500004",
+    manufacturer="EPSON",
+    lcsc="C32346",
+    value="32.768kHz 12.5pF",
+    pins={
+        "1": RTC_OSCI,
+        "2": RTC_OSCO,
+    },
+)
+
+lcsc_component(
+    name="C_XTAL1",
+    prefix="C",
+    symbol_name="C_22pF_50V_C0G_0805_Basic_C1804",
+    footprint_file="C0805.kicad_mod",
+    mpn="CL21C220JBANNNC",
+    manufacturer="Samsung",
+    lcsc="C1804",
+    value="22pF C0G",
+    pins={
+        "1": RTC_OSCI,
+        "2": GND,
+    },
+)
+
+lcsc_component(
+    name="C_XTAL2",
+    prefix="C",
+    symbol_name="C_22pF_50V_C0G_0805_Basic_C1804",
+    footprint_file="C0805.kicad_mod",
+    mpn="CL21C220JBANNNC",
+    manufacturer="Samsung",
+    lcsc="C1804",
+    value="22pF C0G",
+    pins={
+        "1": RTC_OSCO,
+        "2": GND,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# 3. CR2032 Backup Holder & BAT54C Dual-Schottky Power OR-ing
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="BT_RTC",
+    prefix="BT",
+    symbol_name="BT_CR2032_Holder_SMD_C70377",
+    footprint_file="BatteryHolder_CR2032-BS-6-1_SMD.kicad_mod",
+    mpn="CR2032-BS-6-1",
+    manufacturer="Q&J (QIJEY)",
+    lcsc="C70377",
+    value="CR2032 Holder",
+    pins={
+        "+": VBAT_CR2032,
+        "-": GND,
+    },
+)
+
+lcsc_component(
+    name="D_RTC_OR",
+    prefix="D",
+    symbol_name="D_Schottky_BAT54C_SOT23_C37704",
+    footprint_file="SOT-23_L2.9-W1.3-P1.90-LS2.4-BR.kicad_mod",
+    mpn="BAT54C,215",
+    manufacturer="Nexperia",
+    lcsc="C37704",
+    value="BAT54C",
+    pins={
+        "A1": V3V3,
+        "A2": VBAT_CR2032,
+        "K": RTC_VDD,
+    },
+)
+
+lcsc_component(
+    name="C_RTC_VDD",
+    prefix="C",
+    symbol_name="C_100nF_50V_X7R_0805_Basic_C49678",
+    footprint_file="C0805.kicad_mod",
+    mpn="CC0805KRX7R9BB104",
+    manufacturer="YAGEO",
+    lcsc="C49678",
+    value="100nF 50V",
+    pins={
+        "1": RTC_VDD,
+        "2": GND,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# 4. I2C Bus & Open-Drain RTC Interrupt Pull-Ups
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="R_I2C_SDA",
+    prefix="R",
+    symbol_name="R_4.7k_1%_0805_Basic_C17673",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F4701T5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C17673",
+    value="4.7k 1%",
+    pins={
+        "1": V3V3,
+        "2": I2C_SDA,
+    },
+)
+
+lcsc_component(
+    name="R_I2C_SCL",
+    prefix="R",
+    symbol_name="R_4.7k_1%_0805_Basic_C17673",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F4701T5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C17673",
+    value="4.7k 1%",
+    pins={
+        "1": V3V3,
+        "2": I2C_SCL,
+    },
+)
+
+lcsc_component(
+    name="R_RTC_INT",
+    prefix="R",
+    symbol_name="R_10k_1%_0805_Basic_C17414",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F1002T5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C17414",
+    value="10k 1%",
+    pins={
+        "1": V3V3,
+        "2": RTC_INT_N,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# 5. Programming, GPIO Expansion & External I2C Headers
+# ---------------------------------------------------------------------------
+# Series 1k resistor between DevKit EN and J_PROG pin 1
+lcsc_component(
+    name="R_EN",
+    prefix="R",
+    symbol_name="R_1k_1%_0805_Basic_C17513",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F1001T5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C17513",
+    value="1k 1%",
+    pins={
+        "1": ESP_EN,
+        "2": PROG_EN,
+    },
+)
+
+# 1x4 2.54mm shrouded keyed UART/debug header (zero NC pins; board powers ESP32 — no VCC contention)
+lcsc_component(
+    name="J_PROG",
+    prefix="J",
+    symbol_name="J_Header_1x4_Keyed_2.54mm_2510_C2847671",
+    footprint_file="Molex_KK-254_AE-6410-04A_1x04_P2.54mm_Vertical.kicad_mod",
+    mpn="2510-4A",
+    manufacturer="CAX",
+    lcsc="C2847671",
+    value="UART 1x4 Keyed",
+    pins={
+        "1": PROG_EN,  # Reset / auto-prog EN via R_EN (1k)
+        "2": UART_TX0,  # ESP32 TX0 -> USB-UART adapter RX
+        "3": UART_RX0,  # ESP32 RX0 <- USB-UART adapter TX
+        "4": GND,  # Common UART reference ground (board supplies 3V3)
+    },
+)
+
+# 2x6 2.54mm GPIO expansion header (IDC odd/even; GPIO26 & strapping pins 12/15/2/5 left NC)
+lcsc_component(
+    name="J_GPIO",
+    prefix="J",
+    symbol_name="J_Header_2x6_2.54mm_TH_C124388",
+    footprint_file="HDR-TH_2x6P-P2.54-V-M.kicad_mod",
+    mpn="B-2100S12P-B110",
+    manufacturer="Ckmtw",
+    lcsc="C124388",
+    value="GPIO 2x6",
+    pins={
+        "1": V3V3,
+        "2": GND,
+        "3": GPIO32,
+        "4": GPIO33,
+        "5": GPIO25,
+        "6": GPIO27,
+        "7": GPIO14,
+        "8": GPIO13,
+        "9": GPIO4,
+        "10": GPIO35,
+        "11": GPIO36,
+        "12": GPIO39,
+    },
+)
+
+# 1x4 2.54mm I2C expansion header (uses existing R_I2C_SDA & R_I2C_SCL pull-ups)
+lcsc_component(
+    name="J_I2C",
+    prefix="J",
+    symbol_name="J_Header_1x4_2.54mm_TH_C2691448",
+    footprint_file="HDR-TH_4P-P2.54-V-M.kicad_mod",
+    mpn="PZ254V-11-04P",
+    manufacturer="XFCN",
+    lcsc="C2691448",
+    value="I2C 1x4",
+    pins={
+        "1": GND,
+        "2": V3V3,
+        "3": I2C_SDA,
+        "4": I2C_SCL,
+    },
+)

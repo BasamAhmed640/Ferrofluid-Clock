@@ -1,0 +1,118 @@
+"""
+Ferrofluid 7-Segment Desk Clock — Top-Level Zener Schematic Entrypoint
+
+Complete 8-Sheet Architecture (183 PCB Components):
+  - Sheet 1: Top-Level System Architecture (Ferrofluid_CLOCK.kicad_sch)
+  - Sheet 2: 12 V XT60 Input, AOD403 PMOS Rev-Pol, +12 V Coil Rail & Sense (02_power_input.kicad_sch)
+  - Sheet 3: 3.33 V Synchronous Buck Converter & JP1 Isolation (03_power_buck_3v3.kicad_sch)
+  - Sheet 4: ESP32-WROOM-32 DevKit & BM8563ESA Backup RTC (04_mcu_rtc.kicad_sch)
+  - Sheet 5: Digit 0 — Hour Tens 8-Ch Coil Driver Bank (05_driver_h10.kicad_sch)
+  - Sheet 6: Digit 1 — Hour Ones 8-Ch Coil Driver Bank (06_driver_h1.kicad_sch)
+  - Sheet 7: Digit 2 — Min Tens  8-Ch Coil Driver Bank (07_driver_m10.kicad_sch)
+  - Sheet 8: Digit 3 — Min Ones  8-Ch Coil Driver Bank (08_driver_m1.kicad_sch)
+"""
+
+PowerInput = Module("./modules/power_input.zen")
+PowerBuck3V3 = Module("./modules/power_buck_3v3.zen")
+McuRtc = Module("./modules/mcu_rtc.zen")
+CoilDriverBank = Module("./modules/coil_driver_bank.zen")
+
+Board(
+    name="Ferrofluid_CLOCK",
+    path="Ferrofluid_CLOCK",
+    layers=4,
+    schematic=True,
+)
+
+# Top-level power rails and inter-sheet signals
+V12_COIL = Power("+12V", voltage="12V")
+V3V3_LOGIC = Power("+3V3", voltage="3.33V")
+GND = Ground("GND")
+V12_SENSE = Net("V12_SENSE")
+
+# Shift-register bus (ESP32 -> 4x 74HC595D daisy-chained 32-ch coil drivers)
+SR_DATA = Net("SR_DATA")
+SR_CLK = Net("SR_CLK")
+SR_LATCH = Net("SR_LATCH")
+SR_OE_N = Net("SR_OE_N")
+
+# Inter-bank daisy-chain serial data (QH' -> next SER)
+SR_CHAIN_01 = Net("SR_CHAIN_01")
+SR_CHAIN_12 = Net("SR_CHAIN_12")
+SR_CHAIN_23 = Net("SR_CHAIN_23")
+
+# Power Subsystem (Pages 2-3)
+PowerInput(
+    name="PowerInput",
+    V12_OUT=V12_COIL,
+    V12_SENSE=V12_SENSE,
+    GND=GND,
+)
+
+PowerBuck3V3(
+    name="PowerBuck3V3",
+    V12_IN=V12_COIL,
+    V3V3_OUT=V3V3_LOGIC,
+    GND=GND,
+)
+
+# Microcontroller & Backup RTC Subsystem (Page 4)
+McuRtc(
+    name="McuRtc",
+    V3V3=V3V3_LOGIC,
+    GND=GND,
+    V12_SENSE=V12_SENSE,
+    SR_DATA=SR_DATA,
+    SR_CLK=SR_CLK,
+    SR_LATCH=SR_LATCH,
+    SR_OE_N=SR_OE_N,
+)
+
+# 32-Channel Coil Driver Subsystem (Pages 5-8: 4x 8-ch banks, 1 per digit)
+CoilDriverBank(
+    name="H10",
+    V12=V12_COIL,
+    V3V3=V3V3_LOGIC,
+    GND=GND,
+    SR_IN=SR_DATA,
+    SR_CLK=SR_CLK,
+    SR_LATCH=SR_LATCH,
+    SR_OE_N=SR_OE_N,
+    SR_OUT=SR_CHAIN_01,
+)
+
+CoilDriverBank(
+    name="H1",
+    V12=V12_COIL,
+    V3V3=V3V3_LOGIC,
+    GND=GND,
+    SR_IN=SR_CHAIN_01,
+    SR_CLK=SR_CLK,
+    SR_LATCH=SR_LATCH,
+    SR_OE_N=SR_OE_N,
+    SR_OUT=SR_CHAIN_12,
+)
+
+CoilDriverBank(
+    name="M10",
+    V12=V12_COIL,
+    V3V3=V3V3_LOGIC,
+    GND=GND,
+    SR_IN=SR_CHAIN_12,
+    SR_CLK=SR_CLK,
+    SR_LATCH=SR_LATCH,
+    SR_OE_N=SR_OE_N,
+    SR_OUT=SR_CHAIN_23,
+)
+
+CoilDriverBank(
+    name="M1",
+    is_last=True,
+    V12=V12_COIL,
+    V3V3=V3V3_LOGIC,
+    GND=GND,
+    SR_IN=SR_CHAIN_23,
+    SR_CLK=SR_CLK,
+    SR_LATCH=SR_LATCH,
+    SR_OE_N=SR_OE_N,
+)

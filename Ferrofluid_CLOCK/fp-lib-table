@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "basam_ferrofluid-clock_lib_LCSC_PARTS") (type "KiCad") (uri "${KIPRJMOD}/../lib/LCSC_PARTS.pretty") (options "") (descr ""))
+)

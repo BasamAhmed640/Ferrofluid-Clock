@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="464" viewBox="0 0 1180 464">
+  <title>Ferrofluid Clock — Dual-Core ESP32 Firmware Architectural Block Diagram</title>
+
+  <!-- Seamless canvas match to Slide 3 (#F4F5F3) -->
+  <rect x="0" y="0" width="1180" height="464" fill="#F4F5F3"/>
+
+  <!-- ==================== 1. OUTER CONTAINERS (DRAWN FIRST SO ARROWS SIT ON TOP) ==================== -->
+  <!-- Container 1: Inputs & Storage -->
+  <rect x="6" y="10" width="242" height="404" rx="12" fill="#FFFFFF" stroke="#C8CCC9" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text x="20" y="34" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="11" font-weight="700" fill="#5F6662" letter-spacing="0.6">INPUTS &amp; STORAGE</text>
+
+  <!-- Container 2: Core 0 (PRO) -->
+  <rect x="282" y="10" width="268" height="404" rx="12" fill="#FFFFFF" stroke="#7275C9" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <rect x="296" y="21" width="144" height="22" rx="11" fill="#E7E8F6" stroke="#7275C9" stroke-width="1"/>
+  <text x="368" y="35.5" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.5" font-weight="700" fill="#262866" text-anchor="middle">CORE 0 • PRO (APP/NET)</text>
+
+  <!-- Container 3: Core 1 (APP) -->
+  <rect x="632" y="10" width="292" height="374" rx="12" fill="#FFFFFF" stroke="#4E8D6F" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <rect x="646" y="21" width="174" height="22" rx="11" fill="#E1EFE7" stroke="#4E8D6F" stroke-width="1"/>
+  <text x="733" y="35.5" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.5" font-weight="700" fill="#183F2F" text-anchor="middle">CORE 1 • APP (REAL-TIME)</text>
+  <text x="910" y="35.5" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="9.5" font-style="italic" fill="#3D6B57" text-anchor="end">Zero Wi-Fi jitter</text>
+
+  <!-- Container 4: Hardware Outputs -->
+  <rect x="962" y="10" width="212" height="404" rx="12" fill="#FFFFFF" stroke="#C8CCC9" stroke-width="1.2" stroke-dasharray="6,4"/>
+  <text x="976" y="34" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="11" font-weight="700" fill="#5F6662" letter-spacing="0.6">HARDWARE OUTPUT</text>
+
+  <!-- ==================== 2. MODULE BLOCKS ==================== -->
+  <!-- Column 1: Inputs -->
+  <rect x="18" y="52" width="218" height="72" rx="9" fill="#ECEAE4" stroke="#A39E92" stroke-width="1.3"/>
+  <text x="127" y="78" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="13.2" font-weight="700" fill="#2B2925" text-anchor="middle">Wi-Fi / BLE &amp; OTA</text>
+  <text x="127" y="98" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.3" fill="#5A5750" text-anchor="middle">Portal setup, SNTP sync, updates</text>
+
+  <rect x="18" y="140" width="218" height="72" rx="9" fill="#ECEAE4" stroke="#A39E92" stroke-width="1.3"/>
+  <text x="127" y="166" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="13.2" font-weight="700" fill="#2B2925" text-anchor="middle">BM8563 RTC (I²C + IRQ)</text>
+  <text x="127" y="186" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.3" fill="#5A5750" text-anchor="middle">GPIO21/22 UTC • GPIO23 :00 tick</text>
+
+  <rect x="18" y="228" width="218" height="72" rx="9" fill="#ECEAE4" stroke="#A39E92" stroke-width="1.3"/>
+  <text x="127" y="254" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="13.2" font-weight="700" fill="#2B2925" text-anchor="middle">NVS Flash Config</text>
+  <text x="127" y="274" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.3" fill="#5A5750" text-anchor="middle">Per-seg hold %, overlap ms, TZ</text>
+
+  <rect x="18" y="318" width="218" height="74" rx="9" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.3"/>
+  <text x="127" y="345" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="13.2" font-weight="700" fill="#6E4108" text-anchor="middle">+12 V Sense (GPIO34)</text>
+  <text x="127" y="365" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.3" fill="#7D521B" text-anchor="middle">20 Hz ADC1 • 10.5–13.8 V window</text>
+
+  <!-- Column 2: Core 0 -->
+  <rect x="296" y="52" width="240" height="82" rx="9" fill="#E7E8F6" stroke="#7275C9" stroke-width="1.3"/>
+  <text x="416" y="79" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="13.2" font-weight="700" fill="#262866" text-anchor="middle">Web UI &amp; Telemetry</text>
+  <text x="416" y="98" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.3" fill="#3F4280" text-anchor="middle">Zero-button config, SNTP, OTA</text>
+  <text x="416" y="114" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="9.8" fill="#5A5D94" text-anchor="middle">Serial logs via J7 UART / USB</text>
+
+  <rect x="296" y="152" width="240" height="114" rx="9" fill="#E7E8F6" stroke="#7275C9" stroke-width="1.3"/>
+  <text x="416" y="180" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="13.2" font-weight="700" fill="#262866" text-anchor="middle">Timekeeper &amp; Scheduler</text>
+  <text x="416" y="200" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.3" fill="#3F4280" text-anchor="middle">UTC → local HH:MM + POSIX DST</text>
+  <text x="416" y="218" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.3" fill="#3F4280" text-anchor="middle">Triggers minute change on :00 IRQ</text>
+  <text x="416" y="236" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10" fill="#5A5D94" text-anchor="middle">03:00 nightly drain/lift pool sweep</text>
+  <text x="416" y="253" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="9.6" font-style="italic" fill="#5A5D94" text-anchor="middle">Loads NVS hold &amp; overlap params</text>
+
+  <rect x="296" y="298" width="240" height="98" rx="9" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.4"/>
+  <text x="416" y="324" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="13.2" font-weight="700" fill="#6E4108" text-anchor="middle">Safety Supervisor</text>
+  <text x="416" y="344" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.3" fill="#7D521B" text-anchor="middle">Rail UVLO/OVP (&lt;10.5 / &gt;13.8 V)</text>
+  <text x="416" y="361" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.3" fill="#7D521B" text-anchor="middle">2 s hardware TWDT • duty limits</text>
+  <text x="416" y="378" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10" font-weight="600" fill="#8C2D15" text-anchor="middle">Any fault → forces /OE HIGH (OFF)</text>
+
+  <!-- Column 3: Core 1 -->
+  <rect x="646" y="52" width="264" height="96" rx="9" fill="#E1EFE7" stroke="#4E8D6F" stroke-width="1.3"/>
+  <text x="778" y="77" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="13.2" font-weight="700" fill="#183F2F" text-anchor="middle">4-Stage Digit FSM (1 kHz)</text>
+  <text x="778" y="97" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.2" fill="#2A5845" text-anchor="middle">1. Hold → 2. Drain top-down (a→d)</text>
+  <text x="778" y="114" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.2" fill="#2A5845" text-anchor="middle">3. Lift &amp; cascade bottom-up (80–150 ms)</text>
+  <text x="778" y="131" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.2" fill="#2A5845" text-anchor="middle">4. 100% snap → step to hold duty</text>
+
+  <rect x="646" y="170" width="264" height="86" rx="9" fill="#E1EFE7" stroke="#4E8D6F" stroke-width="1.3"/>
+  <text x="778" y="195" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="13.2" font-weight="700" fill="#183F2F" text-anchor="middle">Duty &amp; Stagger Composer</text>
+  <text x="778" y="215" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.3" fill="#2A5845" text-anchor="middle">32-ch duty (0–100% in 5% steps)</text>
+  <text x="778" y="232" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.3" fill="#2A5845" text-anchor="middle">12.5 µs 4-digit stagger cuts rail ripple</text>
+  <text x="778" y="247" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="9.6" fill="#3D6B57" text-anchor="middle">1-digit peak token (~1.65 A norm)</text>
+
+  <rect x="646" y="278" width="264" height="88" rx="9" fill="#E1EFE7" stroke="#4E8D6F" stroke-width="1.4"/>
+  <text x="778" y="304" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="13.2" font-weight="700" fill="#183F2F" text-anchor="middle">Double-Buffered DMA Ring</text>
+  <text x="778" y="324" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.3" fill="#2A5845" text-anchor="middle">20 × 32-bit frames per 50 µs period</text>
+  <text x="778" y="341" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.3" fill="#2A5845" text-anchor="middle">Atomic front/back swap @ 20 kHz</text>
+
+  <!-- Column 4: Hardware Output -->
+  <rect x="974" y="52" width="188" height="96" rx="9" fill="#E1EFE7" stroke="#4E8D6F" stroke-width="1.3"/>
+  <text x="1068" y="79" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="13" font-weight="700" fill="#183F2F" text-anchor="middle">SPI / I²S DMA Out</text>
+  <text x="1068" y="99" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.2" fill="#2A5845" text-anchor="middle">12.8 MHz continuous stream</text>
+  <text x="1068" y="116" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="9.6" fill="#3D6B57" text-anchor="middle">GPIO19 SER • GPIO18 CLK</text>
+  <text x="1068" y="132" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="9.6" fill="#3D6B57" text-anchor="middle">GPIO17 RCLK (Latch)</text>
+
+  <rect x="974" y="182" width="188" height="92" rx="9" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.4"/>
+  <text x="1068" y="209" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="13" font-weight="700" fill="#6E4108" text-anchor="middle">Boot-Safe /OE Gate</text>
+  <text x="1068" y="229" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.2" fill="#7D521B" text-anchor="middle">GPIO16 + 10 kΩ pull-up</text>
+  <text x="1068" y="246" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10" fill="#7D521B" text-anchor="middle">Shift 0x00000000 first,</text>
+  <text x="1068" y="261" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10" fill="#8C2D15" font-weight="600" text-anchor="middle">then drive /OE LOW</text>
+
+  <rect x="974" y="308" width="188" height="88" rx="9" fill="#141514" stroke="#141514" stroke-width="1.3"/>
+  <text x="1068" y="335" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">32-Ch Coil Drivers</text>
+  <text x="1068" y="355" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="10.1" fill="#D5DBD7" text-anchor="middle">4× 74HC595D (H10→H1→M10→M1)</text>
+  <text x="1068" y="372" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="9.8" fill="#A6B0AA" text-anchor="middle">32× AO3400A + SS14 → Coils</text>
+
+  <!-- ==================== 3. ALL ARROWS & CONNECTORS (DRAWN LAST = ALWAYS ON TOP!) ==================== -->
+  <!-- Col 1 -> Core 0 -->
+  <line x1="236" y1="88" x2="288" y2="88" stroke="#7C837F" stroke-width="1.8"/>
+  <polygon points="295,88 286,83.5 286,92.5" fill="#7C837F"/>
+
+  <line x1="236" y1="176" x2="288" y2="176" stroke="#7C837F" stroke-width="1.8"/>
+  <polygon points="295,176 286,171.5 286,180.5" fill="#7C837F"/>
+
+  <!-- NVS -> Timekeeper (clean jog up into Timekeeper bottom-left) -->
+  <path d="M 236 264 L 265 264 L 265 244 L 288 244" fill="none" stroke="#7C837F" stroke-width="1.8"/>
+  <polygon points="295,244 286,239.5 286,248.5" fill="#7C837F"/>
+
+  <!-- +12V Sense -> Safety Supervisor -->
+  <line x1="236" y1="355" x2="288" y2="355" stroke="#BA7517" stroke-width="1.8"/>
+  <polygon points="295,355 286,350.5 286,359.5" fill="#BA7517"/>
+
+  <!-- Internal Core 0 arrow: Web -> Timekeeper -->
+  <line x1="416" y1="134" x2="416" y2="145" stroke="#7275C9" stroke-width="1.7"/>
+  <polygon points="416,151 412,143 420,143" fill="#7275C9"/>
+
+  <!-- IPC Queue Bridge: Timekeeper -> 4-Stage Digit FSM (clean dogleg into FSM!) -->
+  <path d="M 536 208 L 591 208 L 591 100 L 638 100" fill="none" stroke="#4E8D6F" stroke-width="2.2"/>
+  <polygon points="645,100 635,95 635,105" fill="#4E8D6F"/>
+  <rect x="556" y="132" width="70" height="44" rx="10" fill="#FFFFFF" stroke="#4E8D6F" stroke-width="1.3"/>
+  <text x="591" y="147.5" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="9.5" font-weight="700" fill="#183F2F" text-anchor="middle">IPC Queue</text>
+  <text x="591" y="160.5" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="8.2" fill="#4A5550" text-anchor="middle">HH:MM + duty</text>
+  <text x="591" y="170.5" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="7.8" fill="#6D7671" text-anchor="middle">(lock-free)</text>
+
+  <!-- Internal Core 1 arrows -->
+  <line x1="778" y1="148" x2="778" y2="163" stroke="#4E8D6F" stroke-width="1.8"/>
+  <polygon points="778,169 773.5,160.5 782.5,160.5" fill="#4E8D6F"/>
+
+  <line x1="778" y1="256" x2="778" y2="271" stroke="#4E8D6F" stroke-width="1.8"/>
+  <polygon points="778,277 773.5,268.5 782.5,268.5" fill="#4E8D6F"/>
+
+  <!-- DMA Ring -> Hardware SPI/I2S DMA -->
+  <path d="M 910 322 L 942 322 L 942 100 L 966 100" fill="none" stroke="#4E8D6F" stroke-width="2.1"/>
+  <polygon points="973,100 964,95.5 964,104.5" fill="#4E8D6F"/>
+
+  <!-- Hard Fault Cutoff: Safety Supervisor -> Boot-Safe /OE Gate -->
+  <path d="M 536 355 L 591 355 L 591 404 L 949 404 L 949 228 L 966 228" fill="none" stroke="#BA7517" stroke-width="1.9" stroke-dasharray="5,3"/>
+  <polygon points="973,228 964,223.5 964,232.5" fill="#BA7517"/>
+  <rect x="700" y="393" width="174" height="20" rx="10" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.1"/>
+  <text x="787" y="406.5" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="9" font-weight="700" fill="#6E4108" text-anchor="middle">HARD FAULT CUTOFF → /OE</text>
+
+  <!-- Internal Hardware Output arrows -->
+  <line x1="1068" y1="148" x2="1068" y2="174" stroke="#4E8D6F" stroke-width="1.8"/>
+  <polygon points="1068,181 1063.5,172 1072.5,172" fill="#4E8D6F"/>
+
+  <line x1="1068" y1="274" x2="1068" y2="300" stroke="#141514" stroke-width="1.9"/>
+  <polygon points="1068,307 1063.5,298 1072.5,298" fill="#141514"/>
+
+  <!-- ==================== 4. LEGEND BAR (matching Slide 3) ==================== -->
+  <rect x="10" y="436" width="14" height="14" rx="3" fill="#ECEAE4" stroke="#A39E92" stroke-width="1.2"/>
+  <text x="32" y="447" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="11.5" fill="#4A4741">Inputs &amp; NVS</text>
+
+  <rect x="136" y="436" width="14" height="14" rx="3" fill="#E7E8F6" stroke="#7275C9" stroke-width="1.2"/>
+  <text x="158" y="447" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="11.5" fill="#4A4741">Core 0 (Net &amp; Time)</text>
+
+  <rect x="304" y="436" width="14" height="14" rx="3" fill="#E1EFE7" stroke="#4E8D6F" stroke-width="1.2"/>
+  <text x="326" y="447" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="11.5" fill="#4A4741">Core 1 (Real-Time DMA)</text>
+
+  <rect x="488" y="436" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.2"/>
+  <text x="510" y="447" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="11.5" fill="#4A4741">Safety Interlocks</text>
+
+  <rect x="634" y="436" width="14" height="14" rx="3" fill="#141514" stroke="#141514" stroke-width="1.2"/>
+  <text x="656" y="447" font-family="Inter, Noto Sans, Liberation Sans, sans-serif" font-size="11.5" fill="#4A4741">Coil Hardware</text>
+</svg>

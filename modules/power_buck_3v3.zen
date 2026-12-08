@@ -1,0 +1,230 @@
+"""
+Page 3 — 3.33 V Synchronous Buck Converter (TI LMR51430XDDCR) & JP1 Logic Isolation
+
+Architecture:
+  +12V -> C4 (22uF) + C5 (100nF) -> U1 (LMR51430XDDCR, 500 kHz, 3 A, Vref = 0.6 V)
+       -> R4 (100k EN pull-up) + C6 (100nF CB-SW bootstrap)
+       -> L1 (5.6uH shielded) -> C7/C8 (2x 22uF) + C9 (100uF Wi-Fi burst cap)
+       -> R2 (100k) / R3 (22k) feedback (Vout = 0.6 * (1 + 100k/22k) = 3.327 V)
+       -> JP1 (2-pin isolation header; OPEN during USB flashing!) -> +3V3 Logic Rail
+"""
+
+load("@stdlib/checks.zen", "voltage_within")
+load("../lib/lcsc.zen", "lcsc_component")
+
+V12_IN = io(Power(voltage="12V"))
+V3V3_OUT = io(Power(voltage="3.33V"))
+GND = io(Ground)
+
+# TI LMR51430 datasheet Eq. (2): Vout = Vref * (1 + R2 / R3), Vref = 0.6 V
+_vref = 0.6
+_vout_calc = _vref * (1.0 + 100.0 / 22.0)
+check(_vout_calc >= 3.25 and _vout_calc <= 3.40, "Buck output voltage must be within 3.25V-3.40V")
+voltage_within("4.5V to 36V", name="lmr51430_vin_range")(V12_IN)
+voltage_within("3.0V to 3.6V", name="esp32_v3v3_range")(V3V3_OUT)
+
+# Internal buck switching & control nets
+BUCK_EN = Net("BUCK_EN")
+BUCK_BOOT = Net("BUCK_BOOT")
+BUCK_SW = Net("BUCK_SW")
+BUCK_FB = Net("BUCK_FB")
+V3V3_BUCK = Net("V3V3_BUCK")
+
+# ---------------------------------------------------------------------------
+# 1. Input Decoupling & Precision Enable Pull-Up
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="C4",
+    prefix="C",
+    symbol_name="C_22uF_25V_X5R_1206_Basic_C12891",
+    footprint_file="C1206.kicad_mod",
+    mpn="CL31A226KAHNNNE",
+    manufacturer="Samsung",
+    lcsc="C12891",
+    value="22uF 25V",
+    pins={
+        "1": V12_IN,
+        "2": GND,
+    },
+)
+
+lcsc_component(
+    name="C5",
+    prefix="C",
+    symbol_name="C_100nF_50V_X7R_0805_Basic_C49678",
+    footprint_file="C0805.kicad_mod",
+    mpn="CC0805KRX7R9BB104",
+    manufacturer="YAGEO",
+    lcsc="C49678",
+    value="100nF 50V",
+    pins={
+        "1": V12_IN,
+        "2": GND,
+    },
+)
+
+lcsc_component(
+    name="R4",
+    prefix="R",
+    symbol_name="R_100k_1%_0805_Basic_C149504",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F1003T5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C149504",
+    value="100k 1%",
+    pins={
+        "1": V12_IN,
+        "2": BUCK_EN,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# 2. Synchronous Buck Regulator & Bootstrap Capacitor
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="U1",
+    prefix="U",
+    symbol_name="U_Buck_LMR51430XDDCR_SOT23-6_C5185863",
+    footprint_file="SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL.kicad_mod",
+    mpn="LMR51430XDDCR",
+    manufacturer="Texas Instruments",
+    lcsc="C5185863",
+    value="LMR51430XDDCR",
+    pins={
+        "GND": GND,
+        "SW": BUCK_SW,
+        "VIN": V12_IN,
+        "FB": BUCK_FB,
+        "EN": BUCK_EN,
+        "CB": BUCK_BOOT,
+    },
+)
+
+lcsc_component(
+    name="C6",
+    prefix="C",
+    symbol_name="C_100nF_50V_X7R_0805_Basic_C49678",
+    footprint_file="C0805.kicad_mod",
+    mpn="CC0805KRX7R9BB104",
+    manufacturer="YAGEO",
+    lcsc="C49678",
+    value="100nF 50V",
+    pins={
+        "1": BUCK_BOOT,
+        "2": BUCK_SW,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# 3. Output Power Inductor & Filter / Wi-Fi Burst Capacitors
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="L1",
+    prefix="L",
+    symbol_name="L_5.6uH_SWPA6045S5R6MT_ExtPads_C96960",
+    footprint_file="IND-SMD_L6.0-W6.0_SWPA6045S.kicad_mod",
+    mpn="SWPA6045S5R6MT",
+    manufacturer="Sunlord",
+    lcsc="C96960",
+    value="5.6uH",
+    pins={
+        "1": BUCK_SW,
+        "2": V3V3_BUCK,
+    },
+)
+
+lcsc_component(
+    name="C7",
+    prefix="C",
+    symbol_name="C_22uF_25V_X5R_1206_Basic_C12891",
+    footprint_file="C1206.kicad_mod",
+    mpn="CL31A226KAHNNNE",
+    manufacturer="Samsung",
+    lcsc="C12891",
+    value="22uF 25V",
+    pins={
+        "1": V3V3_BUCK,
+        "2": GND,
+    },
+)
+
+lcsc_component(
+    name="C8",
+    prefix="C",
+    symbol_name="C_22uF_25V_X5R_1206_Basic_C12891",
+    footprint_file="C1206.kicad_mod",
+    mpn="CL31A226KAHNNNE",
+    manufacturer="Samsung",
+    lcsc="C12891",
+    value="22uF 25V",
+    pins={
+        "1": V3V3_BUCK,
+        "2": GND,
+    },
+)
+
+lcsc_component(
+    name="C9",
+    prefix="C",
+    symbol_name="C_100uF_16V_Electrolytic_TH_C108735",
+    footprint_file="CAP-TH_BD5.0-P2.00-D0.8-FD.kicad_mod",
+    mpn="16YXJ100M5X11",
+    manufacturer="Rubycon",
+    lcsc="C108735",
+    value="100uF 16V",
+    pins={
+        "1": V3V3_BUCK,
+        "2": GND,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# 4. Feedback Divider (100k / 22k 1% -> +3.327 V)
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="R2",
+    prefix="R",
+    symbol_name="R_100k_1%_0805_Basic_C149504",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F1003T5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C149504",
+    value="100k 1%",
+    pins={
+        "1": V3V3_BUCK,
+        "2": BUCK_FB,
+    },
+)
+
+lcsc_component(
+    name="R3",
+    prefix="R",
+    symbol_name="R_22k_1%_0805_Basic_C17560",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F2202T5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C17560",
+    value="22k 1%",
+    pins={
+        "1": BUCK_FB,
+        "2": GND,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# 5. Logic Rail Isolation Jumper (Open during ESP32 USB flashing)
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="JP1",
+    prefix="JP",
+    symbol_name="JP_Header_1x2_2.54mm_TH_C492401",
+    footprint_file="HDR-TH_2P-P2.54-V-M.kicad_mod",
+    mpn="PZ254V-11-02P",
+    manufacturer="CJT",
+    lcsc="C492401",
+    value="JP1 3V3 Isol",
+    pins={
+        "1": V3V3_BUCK,
+        "2": V3V3_OUT,
+    },
+)

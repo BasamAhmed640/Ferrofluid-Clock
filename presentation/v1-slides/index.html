@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferrofluid Desk Clock</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 fill=%27%23008080%27/%3E%3Cpath d=%27M5 3h6v10H5zM5 8h6%27 fill=%27none%27 stroke=%27%23111%27 stroke-width=%272%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="slides.css">
+</head>
+<body>
+
+<!-- 16 x 16 icons, drawn on a pixel grid -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-clock" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="10" height="14" fill="#000"/><rect x="1" y="3" width="14" height="10" fill="#000"/><rect x="4" y="2" width="8" height="12" fill="#fff"/><rect x="2" y="4" width="12" height="8" fill="#fff"/><rect x="7" y="4" width="2" height="5" fill="#000"/><rect x="9" y="7" width="3" height="2" fill="#000"/><rect x="11" y="3" width="2" height="2" fill="#0089ad"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="7" y="1" width="2" height="2" fill="#111"/><rect x="6" y="3" width="4" height="2" fill="#111"/><rect x="5" y="5" width="6" height="2" fill="#111"/><rect x="4" y="7" width="8" height="5" fill="#111"/><rect x="5" y="12" width="6" height="2" fill="#111"/><rect x="6" y="8" width="2" height="2" fill="#9aa"/></symbol>
+    <symbol id="i-digit" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="1" width="14" height="14" fill="#111"/><rect x="5" y="3" width="6" height="1" fill="#ff4b3a"/><rect x="4" y="4" width="1" height="3" fill="#ff4b3a"/><rect x="11" y="4" width="1" height="3" fill="#ff4b3a"/><rect x="5" y="7" width="6" height="1" fill="#ff4b3a"/><rect x="4" y="8" width="1" height="3" fill="#ff4b3a"/><rect x="11" y="8" width="1" height="3" fill="#ff4b3a"/><rect x="5" y="11" width="6" height="1" fill="#ff4b3a"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="2" width="5" height="4" fill="#0089ad"/><rect x="10" y="2" width="5" height="4" fill="#e5801f"/><rect x="5" y="10" width="6" height="4" fill="#74489c"/><rect x="6" y="3" width="4" height="1" fill="#000"/><rect x="3" y="6" width="1" height="6" fill="#000"/><rect x="3" y="11" width="2" height="1" fill="#000"/><rect x="12" y="6" width="1" height="6" fill="#000"/><rect x="11" y="11" width="2" height="1" fill="#000"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="8" y="1" width="4" height="2" fill="#000"/><rect x="7" y="3" width="4" height="2" fill="#000"/><rect x="6" y="5" width="4" height="2" fill="#000"/><rect x="4" y="7" width="8" height="2" fill="#000"/><rect x="6" y="9" width="4" height="2" fill="#000"/><rect x="5" y="11" width="4" height="2" fill="#000"/><rect x="4" y="13" width="3" height="2" fill="#000"/><rect x="9" y="2" width="2" height="1" fill="#f2c230"/><rect x="8" y="4" width="2" height="1" fill="#f2c230"/><rect x="7" y="6" width="2" height="1" fill="#f2c230"/><rect x="5" y="8" width="6" height="1" fill="#f2c230"/><rect x="7" y="10" width="2" height="1" fill="#f2c230"/><rect x="6" y="12" width="2" height="1" fill="#f2c230"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="4" y="2" width="8" height="12" fill="#222"/><rect x="2" y="3" width="2" height="1" fill="#aaa"/><rect x="2" y="6" width="2" height="1" fill="#aaa"/><rect x="2" y="9" width="2" height="1" fill="#aaa"/><rect x="2" y="12" width="2" height="1" fill="#aaa"/><rect x="12" y="3" width="2" height="1" fill="#aaa"/><rect x="12" y="6" width="2" height="1" fill="#aaa"/><rect x="12" y="9" width="2" height="1" fill="#aaa"/><rect x="12" y="12" width="2" height="1" fill="#aaa"/><rect x="5" y="3" width="1" height="1" fill="#777"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="0" y="0" width="16" height="16" fill="#1e2a22"/><rect x="1" y="11" width="3" height="1" fill="#9fe6a0"/><rect x="4" y="4" width="1" height="8" fill="#9fe6a0"/><rect x="4" y="4" width="3" height="1" fill="#9fe6a0"/><rect x="7" y="4" width="1" height="8" fill="#9fe6a0"/><rect x="7" y="11" width="3" height="1" fill="#9fe6a0"/><rect x="10" y="4" width="1" height="8" fill="#9fe6a0"/><rect x="10" y="4" width="3" height="1" fill="#9fe6a0"/><rect x="13" y="4" width="1" height="8" fill="#9fe6a0"/><rect x="13" y="11" width="2" height="1" fill="#9fe6a0"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="14" fill="#555"/><rect x="1" y="6" width="14" height="4" fill="#555"/><rect x="3" y="3" width="10" height="10" fill="#555"/><rect x="6" y="6" width="4" height="4" fill="#d4d0c8"/></symbol>
+    <symbol id="i-board" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="2" width="14" height="12" fill="#2f6b3a"/><rect x="3" y="4" width="4" height="4" fill="#111"/><rect x="9" y="4" width="2" height="1" fill="#e8c35a"/><rect x="9" y="6" width="4" height="1" fill="#e8c35a"/><rect x="3" y="10" width="10" height="1" fill="#e8c35a"/><rect x="12" y="11" width="1" height="2" fill="#e8c35a"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="3" y="1" width="11" height="3" fill="#e8473c"/><rect x="2" y="5" width="11" height="3" fill="#3fa45b"/><rect x="3" y="9" width="11" height="3" fill="#f2c230"/><rect x="2" y="13" width="11" height="2" fill="#3a7bd5"/></symbol>
+    <symbol id="i-magnet" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="4" height="9" fill="#d23d5c"/><rect x="10" y="2" width="4" height="9" fill="#d23d5c"/><rect x="2" y="9" width="12" height="4" fill="#d23d5c"/><rect x="2" y="2" width="4" height="3" fill="#ccc"/><rect x="10" y="2" width="4" height="3" fill="#ccc"/><rect x="6" y="5" width="4" height="4" fill="none"/></symbol>
+    <symbol id="i-box" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="3" width="14" height="10" fill="#b88a55"/><rect x="2" y="4" width="12" height="8" fill="#f6f6f2"/><rect x="4" y="6" width="1" height="4" fill="#111"/><rect x="6" y="6" width="2" height="1" fill="#111"/><rect x="7" y="6" width="1" height="4" fill="#111"/><rect x="10" y="6" width="2" height="4" fill="#111"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="6" y="1" width="4" height="5" fill="#000"/><rect x="7" y="1" width="2" height="5" fill="#fff"/><rect x="4" y="6" width="8" height="2" fill="#000"/><rect x="2" y="8" width="12" height="7" fill="#000"/><rect x="3" y="9" width="10" height="5" fill="#69b7e0"/><rect x="5" y="11" width="3" height="2" fill="#111"/></symbol>
+    <symbol id="i-coins" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="10" width="9" height="4" fill="#9a7a10"/><rect x="2" y="9" width="9" height="2" fill="#f2c230"/><rect x="5" y="5" width="9" height="4" fill="#9a7a10"/><rect x="5" y="4" width="9" height="2" fill="#f2c230"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="2" y="2" width="12" height="13" fill="#fff" stroke="#000"/><rect x="5" y="1" width="6" height="3" fill="#888"/><rect x="4" y="8" width="2" height="2" fill="#0a246a"/><rect x="6" y="9" width="2" height="2" fill="#0a246a"/><rect x="8" y="7" width="2" height="2" fill="#0a246a"/><rect x="10" y="5" width="2" height="2" fill="#0a246a"/></symbol>
+    <symbol id="i-pic" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="1" y="2" width="14" height="12" fill="#000"/><rect x="2" y="3" width="12" height="10" fill="#7fc8e8"/><rect x="2" y="9" width="12" height="4" fill="#3fa45b"/><rect x="10" y="4" width="2" height="2" fill="#f2c230"/></symbol>
+    <symbol id="g-min" viewBox="0 0 12 12"><rect x="2" y="9" width="7" height="2" fill="#000"/></symbol>
+    <symbol id="g-max" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" fill="none" stroke="#000" stroke-width="1.6"/><rect x="1" y="1" width="10" height="2.4" fill="#000"/></symbol>
+    <symbol id="g-close" viewBox="0 0 12 12"><path d="M2 2 L10 10 M10 2 L2 10" stroke="#000" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+
+<div id="stage">
+  <div id="desktop">
+
+    <div class="win" id="main" role="region" aria-roledescription="presentation" aria-label="Slides">
+      <div class="titlebar">
+        <svg class="ticon" id="tIcon"><use href="#i-clock"/></svg>
+        <span class="ttext" id="tText">Clock.exe</span>
+        <span class="tbtns" aria-hidden="true"><span><svg><use href="#g-min"/></svg></span><span><svg><use href="#g-max"/></svg></span><span><svg><use href="#g-close"/></svg></span></span>
+      </div>
+      <div class="win-body" id="body">
+
+<!-- 1 · TITLE ============================================================ -->
+<section class="slide s1" data-ws="0" data-app="Clock.exe" data-icon="i-clock" data-status="Ferrofluid_CLOCK.zen · 186 parts · 4-layer 100 × 100 mm board">
+  <div class="s1-grid">
+    <div class="s1-copy">
+      <div class="eyebrow pop" style="--i:0">Rev B &nbsp;·&nbsp; December 2026</div>
+      <h1 class="xl pop" style="--i:1">Ferrofluid<br>Desk Clock</h1>
+      <p class="lede pop" style="--i:2">Four HH:MM digits formed in black ferrofluid, pulled into place by 12 V electromagnets behind a sealed glass cartridge.</p>
+      <div class="s1-chips">
+        <div class="tile tilt pop" style="--i:3"><div class="num">32</div><div class="lbl">coil channels</div></div>
+        <div class="tile tilt pop" style="--i:4"><div class="num">12<small>V</small></div><div class="lbl">one 8 A brick</div></div>
+        <div class="tile tilt pop" style="--i:5"><div class="num">ESP32</div><div class="lbl">+ backup RTC</div></div>
+        <div class="tile tilt pop" style="--i:6"><div class="num">4<small>layers</small></div><div class="lbl">100 × 100 mm</div></div>
+      </div>
+      <button class="btn primary pop" style="--i:7" data-go="next">Start &nbsp;▸</button>
+    </div>
+    <div class="s1-clock pop" style="--i:2">
+      <div class="well ferro-face"><svg id="heroClock" viewBox="0 0 740 300" role="img" aria-label="Live ferrofluid clock showing the current time"></svg></div>
+      <div class="s1-live small"><span class="led"></span>Live — your local time, drawn the way the fluid moves</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · CONCEPT ========================================================== -->
+<section class="slide s2" data-ws="0" data-app="How it works — Picture Viewer" data-icon="i-pic" data-status="Reference photo: a commercial ferrofluid clock (the look this build aims for)">
+  <div class="s2-grid">
+    <figure class="s2-fig pop" style="--i:0">
+      <div class="well"><img src="../assets/reference-clock.jpg" alt="A white ferrofluid clock showing 15:23 in black liquid digits"></div>
+      <figcaption class="small">Reference — a commercial ferrofluid clock. Ours keeps the look, builds the electronics from scratch.</figcaption>
+    </figure>
+    <div>
+      <div class="eyebrow pop" style="--i:1">The idea</div>
+      <h1 class="pop" style="--i:2">Digits made of liquid</h1>
+      <ol class="steps">
+        <li class="pop" style="--i:3"><div><h3>Energise</h3><p>A 12 V coil behind the glass magnetises a steel pole shoe cut to the shape of one segment.</p></div></li>
+        <li class="pop" style="--i:4"><div><h3>Snap</h3><p>Ferrofluid, floating in clear brine, is pulled onto the shoe and forms a crisp black bar.</p></div></li>
+        <li class="pop" style="--i:5"><div><h3>Release &amp; lift</h3><p>Coil off: the bar drains into a pool hidden under the bezel. A lift coil pulls fluid back up for the next digit.</p></div></li>
+      </ol>
+      <div class="s2-facts">
+        <div class="tile ink tilt pop" style="--i:6"><div class="num">≤ 1.5<small>mm</small></div><div class="lbl">rear glass — the only gap</div></div>
+        <div class="tile ink tilt pop" style="--i:7"><div class="num">16<small>mL</small></div><div class="lbl">EFH1 ferrofluid fill</div></div>
+        <div class="tile ink tilt pop" style="--i:8"><div class="num">27<small>/ 32</small></div><div class="lbl">coils used / channels</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · SEGMENT EDITOR =================================================== -->
+<section class="slide s3" data-ws="0" data-app="Segment Editor" data-icon="i-digit" data-status="firmware/components/clock_core/src/pwm_composer.cpp · bit 0 = QA (seg A) … bit 7 = QH (lift)">
+  <div class="eyebrow pop" style="--i:0">Try it</div>
+  <h1 class="pop" style="--i:1">One digit is one byte</h1>
+  <div class="s3-grid">
+    <div class="well ferro-face s3-digit pop" style="--i:2">
+      <svg id="editDigit" viewBox="0 0 220 352" role="img" aria-label="Editable ferrofluid digit"></svg>
+    </div>
+    <div class="s3-ctl">
+      <div class="group pop" style="--i:3"><span class="legend">Coils on this digit</span>
+        <div class="s3-checks" id="segChecks"></div>
+      </div>
+      <div class="group pop" style="--i:4"><span class="legend">Show a number</span>
+        <div class="s3-pad" id="numPad"></div>
+      </div>
+    </div>
+    <div class="s3-read">
+      <div class="group pop" style="--i:5"><span class="legend">Byte sent to this digit's 74HC595</span>
+        <div class="bits" id="bits"></div>
+        <div class="s3-hex"><span class="small">hex</span> <b class="mono" id="hex">0x00</b></div>
+      </div>
+      <div class="group pop" style="--i:6"><span class="legend">Whole display, right now</span>
+        <div class="word" id="word"></div>
+        <p class="small" style="margin:10px 0 0">32 bits shift out MSB-first: M1 first, H10 last. Re-sent 20 000 times a second; the share of the 20 frames a bit is on sets that coil's duty.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · CHOREOGRAPHY ===================================================== -->
+<section class="slide s4" data-ws="0" data-app="Choreography — Simulator" data-icon="i-drop" data-status="firmware/components/clock_core/include/clock_core/digit_fsm.hpp · 4-stage FSM at 1 kHz">
+  <div class="eyebrow pop" style="--i:0">Digit change</div>
+  <h1 class="pop" style="--i:1">Changing a digit without smearing</h1>
+  <div class="s4-grid">
+    <div class="well ferro-face s4-sim pop" style="--i:2">
+      <svg id="simDigit" viewBox="0 0 240 420" role="img" aria-label="Simulated ferrofluid digit changing"></svg>
+      <div class="s4-poolnote small">hidden pool, behind the bezel</div>
+    </div>
+    <ol class="s4-stages" id="stages">
+      <li class="pop" style="--i:3" data-st="0"><b>1 · Idle / hold</b><span class="dur">59 s</span><p>Lit bars sit at 30 % hold. Wakes on the RTC's minute interrupt.</p></li>
+      <li class="pop" style="--i:4" data-st="1"><b>2 · Release &amp; drain</b><span class="dur">350–600 ms</span><p>Outgoing bars drop strictly top-down: a → b/f → g → c/e → d.</p></li>
+      <li class="pop" style="--i:5" data-st="2"><b>3 · Lift &amp; cascade</b><span class="dur">450–900 ms</span><p>Lift coil pulses, fluid climbs bottom-up with 80–150 ms overlap so tethers never snap.</p></li>
+      <li class="pop" style="--i:6" data-st="3"><b>4 · Snap &amp; hold</b><span class="dur">150–300 ms</span><p>100 % snap squares the bar on its shoe, then steps down to hold.</p></li>
+    </ol>
+    <div class="s4-side">
+      <div class="group pop" style="--i:7"><span class="legend">Coil duty</span>
+        <div class="meters" id="meters"></div>
+      </div>
+      <div class="s4-btns pop" style="--i:8">
+        <button class="btn" id="simPlay">❚❚ Pause</button>
+        <button class="btn" id="simSpeed">Speed ×1</button>
+      </div>
+      <p class="small pop" style="--i:9">Played at one third of real speed so each stage is visible. A whole minute change takes about 3.5–5 s across four digits.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · SYSTEM =========================================================== -->
+<section class="slide s5" data-ws="1" data-app="System Diagram" data-icon="i-flow" data-status="Ferrofluid_CLOCK.zen · sheets 02–08 · modules/*.zen">
+  <div class="eyebrow pop" style="--i:0">Electronics</div>
+  <h1 class="pop" style="--i:1">System at a glance</h1>
+  <div class="sys pop" style="--i:2">
+    <svg class="sys-wires" viewBox="0 0 1320 470" aria-hidden="true">
+      <g fill="none" stroke="#2a2a2a" stroke-width="3">
+        <path d="M206 70 H246"/><path d="M526 70 H566"/>
+        <path d="M806 70 H1243 V290"/>
+        <path d="M691 118 V150"/>
+        <path d="M576 208 H391 V270"/>
+        <path d="M216 355 H246"/><path d="M526 355 H626"/><path d="M846 355 H896"/><path d="M1116 355 H1156"/>
+      </g>
+      <g fill="#2a2a2a">
+        <path d="M246 64 l10 6 -10 6z"/><path d="M566 64 l10 6 -10 6z"/>
+        <path d="M1237 290 l6 10 6 -10z"/><path d="M685 150 l6 10 6 -10z"/><path d="M385 270 l6 10 6 -10z"/>
+        <path d="M216 349 l-10 6 10 6z"/><path d="M246 349 l10 6 -10 6z"/>
+        <path d="M626 349 l10 6 -10 6z"/><path d="M896 349 l10 6 -10 6z"/><path d="M1156 349 l10 6 -10 6z"/>
+      </g>
+      <g font-family="Tahoma, Verdana, sans-serif" font-size="15" fill="#3c3c3c">
+        <text x="968" y="58">+12 V coil rail</text>
+        <text x="420" y="198">3.33 V</text>
+        <text x="214" y="342">I²C</text>
+        <text x="576" y="342" text-anchor="middle" font-weight="bold" fill="#0a246a">I²S bus</text>
+        <text x="576" y="381" text-anchor="middle" fill="#0a246a">12.8 MHz</text>
+      </g>
+    </svg>
+    <div class="blk pwr" style="left:0;top:22px;width:206px"><b>12 V brick</b><span>8–10 A, 5.5 × 2.5 mm plug</span></div>
+    <div class="blk pwr" style="left:256px;top:22px;width:270px"><b>Input protection</b><span>8 A jack · reverse-polarity FET · 24 V TVS clamp · 940 µF</span></div>
+    <div class="blk pwr" style="left:576px;top:22px"><b>+12 V rail</b><span>In2 is a solid +12 V plane</span></div>
+    <div class="blk pwr" style="left:576px;top:160px"><b>3.3 V buck</b><span>LMR51430 · 3 A · 500 kHz</span></div>
+    <div class="blk log" style="left:0;top:300px;width:206px"><b>Backup RTC</b><span>BM8563 · 32.768 kHz crystal · CR2032</span></div>
+    <div class="blk log big" style="left:256px;top:280px;width:270px"><b>ESP32 DevKit</b><span>Wi-Fi time sync, OTA updates, safety supervisor; GPIO34 watches the +12 V rail</span></div>
+    <div class="blk drv" style="left:636px;top:300px;width:210px"><b>4× 74HC595D</b><span>one per digit, daisy-chained</span></div>
+    <div class="blk drv" style="left:906px;top:300px;width:210px"><b>32× AO3400A</b><span>low-side FETs, SS14 flyback</span></div>
+    <div class="blk flu" style="left:1166px;top:300px;width:154px"><b>27 coils</b><span>23 segments + 4 lift</span></div>
+  </div>
+  <div class="sys-key pop" style="--i:3">
+    <span><i style="--c:var(--tangerine)"></i>Power</span><span><i style="--c:var(--bondi)"></i>Logic &amp; time</span><span><i style="--c:var(--grape)"></i>Coil drive</span><span><i style="--c:var(--strawberry)"></i>Magnetics &amp; fluid</span>
+    <span class="small" style="margin-left:auto">Boot-safe: a 10 kΩ pull-up on /OE and 32 gate pull-downs hold every coil off until firmware says otherwise.</span>
+  </div>
+</section>
+
+<!-- 6 · POWER ============================================================ -->
+<section class="slide s6" data-ws="1" data-app="Power Properties" data-icon="i-bolt" data-status="02_power_input.kicad_sch · 03_power_buck_3v3.kicad_sch · BOM 'Summary &amp; Power' tab">
+  <div class="eyebrow pop" style="--i:0">Power</div>
+  <h1 class="pop" style="--i:1">One 12 V brick runs everything</h1>
+  <div class="pop" style="--i:2">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-tab="p1">Input &amp; protection</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="p2">3.3 V logic rail</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="p3">Energy</button>
+    </div>
+    <div class="tabpanel" id="p1" role="tabpanel">
+      <div class="well s6-fig"><img src="../assets/power.svg" alt="Power stage block diagram"></div>
+      <div class="s6-tiles">
+        <div class="tile tilt"><div class="num">8<small>A</small></div><div class="lbl">continuous — every coil at 100 % fits</div></div>
+        <div class="tile tilt"><div class="num">24.4<small>V</small></div><div class="lbl">TVS clamp, under every part's limit</div></div>
+        <div class="tile tilt"><div class="num">6.5<small>mΩ</small></div><div class="lbl">reverse-polarity FET, no diode drop</div></div>
+        <div class="tile tilt"><div class="num">0</div><div class="lbl">board fuses — the brick provides OCP</div></div>
+      </div>
+    </div>
+    <div class="tabpanel" id="p2" role="tabpanel" hidden>
+      <div class="s6-two">
+        <dl class="kv">
+          <dt>Regulator</dt><dd>TI LMR51430 synchronous buck, 4.5–36 V in</dd>
+          <dt>Output</dt><dd>3.33 V (100 k / 22 k feedback), 3 A</dd>
+          <dt>Switching</dt><dd>500 kHz, 5.6 µH shielded inductor</dd>
+          <dt>Feeds</dt><dd>ESP32 3V3 pin directly, four 595s, RTC</dd>
+          <dt>Routing</dt><dd>0.8 mm trunk JP1 → C5 → ESP32 3V3 pin</dd>
+        </dl>
+        <div class="well s6-note">
+          <b>Why skip the DevKit's own regulator?</b>
+          <p>Its AMS1117 is linear: from 12 V it would burn most of the power as heat. The buck feeds the 3V3 pin directly through jumper <b>JP1</b>.</p>
+          <p class="small" style="margin:0">Open JP1 (or unplug 12 V) before flashing over USB.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tabpanel" id="p3" role="tabpanel" hidden>
+      <table class="etable">
+        <thead><tr><th>Operating mode</th><th>Hold duty</th><th style="width:38%">Wall power</th><th>Per year</th></tr></thead>
+        <tbody>
+          <tr><td>Typical display <span class="small">(avg 14.6 lit bars)</span></td><td>30 %</td><td><div class="progress solid"><div class="fill" data-w="4.6"></div><span class="val">3.6 W</span></div></td><td><b>$9.04</b> <span class="small">31.5 kWh</span></td></tr>
+          <tr><td>Passive thermal target</td><td>50 %</td><td><div class="progress solid"><div class="fill" data-w="11.5"></div><span class="val">9.1 W</span></div></td><td><b>$22.84</b> <span class="small">79.7 kWh</span></td></tr>
+          <tr><td>Every coil on, continuous</td><td>100 %</td><td><div class="progress solid"><div class="fill" data-w="100"></div><span class="val">56–79 W</span></div></td><td><b>$142–197</b></td></tr>
+        </tbody>
+      </table>
+      <p class="small" style="margin:14px 0 0">24/7 at 28.65 ¢/kWh. Coil heat scales with duty squared, so 30 % hold makes about 9 % of full-on heat (~35 °C in the box). Peaks are staggered so only one digit pulls 100 % at a time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · COIL DRIVER ====================================================== -->
+<section class="slide s7" data-ws="1" data-app="Coil Driver" data-icon="i-chip" data-status="modules/coil_driver_bank.zen × 4 · 05–08_driver_*.kicad_sch">
+  <div class="eyebrow pop" style="--i:0">Drive</div>
+  <h1 class="pop" style="--i:1">32 identical low-side drivers</h1>
+  <div class="s7-grid">
+    <div class="well s7-fig pop" style="--i:2"><img src="../assets/drive.svg" alt="Per-channel coil driver schematic and peak-and-hold profile"><button class="btn fig-btn" data-fig="../assets/drive.svg" data-figt="Coil driver — drive.svg">Enlarge</button></div>
+    <div>
+      <div class="group pop" style="--i:3"><span class="legend">One 50 µs PWM period, four digits</span>
+        <svg id="pwm" viewBox="0 0 560 262" role="img" aria-label="Four PWM lanes staggered by 12.5 microseconds"></svg>
+      </div>
+      <ul class="s7-list">
+        <li class="pop" style="--i:4"><b>20 kHz</b> carrier — above hearing; the SS14 keeps coil current smooth between pulses.</li>
+        <li class="pop" style="--i:5"><b>Peak, then hold:</b> 100 % for 150–300 ms snaps the fluid; hold sits at 1.2–1.4× the measured slip duty.</li>
+        <li class="pop" style="--i:6"><b>Staggered 12.5 µs</b> per digit, so supply current never spikes on all four at once.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · THE 12.8 MHz BUS ================================================= -->
+<section class="slide s8" data-ws="1" data-app="Bus Analyzer — SR_CLK" data-icon="i-wave" data-status="R70 / R71 / R72 · 33 Ω source terminations · firmware/main/coil_dma.cpp (drive strength)">
+  <div class="eyebrow pop" style="--i:0">Signal integrity</div>
+  <h1 class="pop" style="--i:1">The fastest signal on the board</h1>
+  <div class="eq">
+    <div class="ntile pop" style="--i:2"><span class="v">20</span><span class="u">kHz PWM</span></div>
+    <span class="op pop" style="--i:3">×</span>
+    <div class="ntile pop" style="--i:4"><span class="v">20</span><span class="u">duty slots</span></div>
+    <span class="op pop" style="--i:5">×</span>
+    <div class="ntile pop" style="--i:6"><span class="v">32</span><span class="u">bits</span></div>
+    <span class="op pop" style="--i:7">=</span>
+    <div class="ntile res pop" style="--i:8"><span class="v"><span id="mhz">12.8</span></span><span class="u">MHz shift clock</span></div>
+  </div>
+  <div class="s8-grid">
+    <div class="pop" style="--i:9">
+      <p><b>The trick:</b> the ESP32's audio (I²S) peripheral streams the shift registers by DMA — its bit clock drives SRCLK, word select drives RCLK, data drives SER. Zero CPU per bit.</p>
+      <p><b>The catch:</b> that clock runs ~190 mm past four chips. A fast edge on a long line rings, and a 74HC595 can count one edge twice — a wrong coil fires.</p>
+    </div>
+    <div class="group pop" style="--i:10"><span class="legend">Rev B fix</span>
+      <div class="cmp">
+        <span>Clock on top layer, over solid GND</span>
+        <div class="progress grey"><div class="fill" data-w="51"></div><span class="val">before 51 %</span></div>
+        <div class="progress"><div class="fill" data-w="95"></div><span class="val">now 95 %</span></div>
+        <span>Clock vias</span>
+        <div class="progress grey"><div class="fill" data-w="90"></div><span class="val">before 9</span></div>
+        <div class="progress"><div class="fill" data-w="50"></div><span class="val">now 5</span></div>
+      </div>
+      <div class="s8-chips">
+        <span class="chip"><b>33 Ω ×3</b> at the pins (R70–R72)</span>
+        <span class="chip"><b>~10 mA</b> pin drive, was 20 mA</span>
+        <span class="chip"><b>PWM unchanged</b> 20 kHz, 5 % steps</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · FIRMWARE ========================================================= -->
+<section class="slide s9" data-ws="1" data-app="Firmware — clock_core" data-icon="i-gear" data-status="firmware/ · ESP-IDF v5 · C++17 · test/run_tests.ps1">
+  <div class="eyebrow pop" style="--i:0">Firmware</div>
+  <h1 class="pop" style="--i:1">Two cores, one job each</h1>
+  <div class="s9-grid">
+    <div class="well s9-fig pop" style="--i:2"><img src="../assets/firmware.svg" alt="Dual-core firmware architecture diagram"><button class="btn fig-btn" data-fig="../assets/firmware.svg" data-figt="Firmware architecture — firmware.svg">Enlarge</button></div>
+    <div class="s9-side">
+      <div class="tile tilt pop" style="--i:3"><div class="num" data-count="28">28</div><div class="lbl">host tests, all passing</div></div>
+      <div class="tile tilt pop" style="--i:4"><div class="num" data-count="20271">20,271</div><div class="lbl">assertions, 0 failures</div></div>
+      <div class="tile tilt pop" style="--i:5"><div class="num">2<small>s</small></div><div class="lbl">watchdog — a hang turns every coil off</div></div>
+    </div>
+  </div>
+  <div class="boot pop" style="--i:6">
+    <span class="bl">Boot</span>
+    <span class="bs">/OE pull-up holds coils off</span><i>›</i>
+    <span class="bs">check +12 V on GPIO34</span><i>›</i>
+    <span class="bs">shift 0x00000000</span><i>›</i>
+    <span class="bs">/OE low</span><i>›</i>
+    <span class="bs">start 20 kHz DMA</span>
+  </div>
+</section>
+
+<!-- 10 · THE BOARD ======================================================= -->
+<section class="slide s10" data-ws="2" data-app="Ferrofluid_CLOCK.kicad_pcb" data-icon="i-board" data-status="KiCad 10 · DRC 0 violations / 0 unconnected · pcb dfm: pass">
+  <div class="s10-grid">
+    <div class="s10-img pop" style="--i:2"><img src="../assets/board_iso.png" alt="3D render of the 100 by 100 millimetre clock driver board"></div>
+    <div>
+      <div class="eyebrow pop" style="--i:0">Board</div>
+      <h1 class="pop" style="--i:1">100 × 100 mm, four layers</h1>
+      <dl class="kv pop" style="--i:3">
+        <dt>Parts</dt><dd>186 + 4 M3 holes = 190 footprints</dd>
+        <dt>Assembly</dt><dd>JLC PCBA, 173 SMD on top; connectors by hand</dd>
+        <dt>Hand-solder</dt><dd>≥ 0805, SOT-23, SOIC, TO-252 — no QFN/DFN</dd>
+        <dt>Widths</dt><dd>3 mm input · 0.6–0.8 mm coils · 0.25 mm logic</dd>
+      </dl>
+      <div class="group pop" style="--i:4"><span class="legend">Stackup · 1.6 mm, ENIG</span>
+        <div class="stack">
+          <div class="ly" style="--c:var(--l-f)"><b>F.Cu</b>signals + GND pour</div>
+          <div class="di">0.21 mm prepreg</div>
+          <div class="ly" style="--c:var(--l-in1)"><b>In1</b>solid GND</div>
+          <div class="di thick">1.07 mm core</div>
+          <div class="ly" style="--c:var(--l-in2)"><b>In2</b>solid +12 V</div>
+          <div class="di">0.21 mm prepreg</div>
+          <div class="ly" style="--c:var(--l-b)"><b>B.Cu</b>signals + GND pour</div>
+        </div>
+      </div>
+      <div class="badges pop" style="--i:5"><span class="tag" style="--c:#2f7d32">DRC 0 / 0</span><span class="tag" style="--c:#2f7d32">DFM pass</span><span class="tag" style="--c:var(--navy)">JLCPCB files ready</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · LAYER VIEWER ==================================================== -->
+<section class="slide s11" data-ws="2" data-app="Layer Viewer — Ferrofluid_CLOCK.kicad_pcb" data-icon="i-layers" data-status="Exported from the live board with kicad-cli · seen from the top, through the board">
+  <div class="s11-grid">
+    <div class="well dark s11-view pop" style="--i:0" id="layerView">
+      <img class="ly-img" data-l="b"     src="../assets/layers/b_cu_traces.svg" alt="">
+      <img class="ly-img" data-l="bp"    data-src="../assets/layers/b_cu.svg" alt="">
+      <img class="ly-img" data-l="in2"   data-src="../assets/layers/in2_cu.svg" alt="">
+      <img class="ly-img" data-l="in1"   data-src="../assets/layers/in1_cu.svg" alt="">
+      <img class="ly-img" data-l="f"     src="../assets/layers/f_cu_traces.svg" alt="">
+      <img class="ly-img" data-l="fp"    data-src="../assets/layers/f_cu.svg" alt="">
+      <img class="ly-img" data-l="silk"  src="../assets/layers/f_silkscreen.svg" alt="">
+      <img class="ly-img" data-l="edge"  src="../assets/layers/edge_cuts.svg" alt="">
+      <img class="ly-img render" data-l="3d" data-src="../assets/board_top.png" alt="3D render of the board from the top">
+    </div>
+    <div>
+      <div class="eyebrow pop" style="--i:1">Board</div>
+      <h1 class="pop" style="--i:2">Every layer has one job</h1>
+      <p class="lede pop" style="--i:3">Signals outside, planes inside. Every top-layer trace runs over solid ground, and the +12 V plane feeds all 32 coils without a single fat trace.</p>
+      <div class="group pop" style="--i:4"><span class="legend">Layers</span>
+        <div class="s11-checks">
+          <label class="check"><input type="checkbox" data-layer="f" checked><span class="box"></span><span class="swatch" style="background:var(--l-f)"></span>F.Cu — top signals</label>
+          <label class="check"><input type="checkbox" data-layer="in1"><span class="box"></span><span class="swatch" style="background:var(--l-in1)"></span>In1 — ground plane</label>
+          <label class="check"><input type="checkbox" data-layer="in2"><span class="box"></span><span class="swatch" style="background:var(--l-in2)"></span>In2 — +12 V plane</label>
+          <label class="check"><input type="checkbox" data-layer="b" checked><span class="box"></span><span class="swatch" style="background:var(--l-b)"></span>B.Cu — bottom signals</label>
+          <label class="check"><input type="checkbox" data-layer="pour"><span class="box"></span><span class="swatch" style="background:linear-gradient(135deg,var(--l-f) 50%,var(--l-b) 50%)"></span>Outer ground pours</label>
+          <label class="check"><input type="checkbox" data-layer="silk" checked><span class="box"></span><span class="swatch" style="background:#f4f1e8"></span>Silkscreen</label>
+        </div>
+      </div>
+      <div class="s11-presets pop" style="--i:5">
+        <button class="btn" data-preset="signals">Signals</button>
+        <button class="btn" data-preset="planes">Planes</button>
+        <button class="btn" data-preset="all">Everything</button>
+        <button class="btn" data-preset="3d">3D view</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 · ELECTROMAGNETS ================================================== -->
+<section class="slide s12" data-ws="3" data-app="Electromagnets.xls" data-icon="i-magnet" data-status="Ferrofluid_Clock_BOM.xlsx · 'Electromagnet Selection' tab · click a column to sort">
+  <div class="eyebrow pop" style="--i:0">Magnetics</div>
+  <h1 class="pop" style="--i:1">Choosing the electromagnets</h1>
+  <div class="well lv pop" style="--i:2">
+    <table id="magTable">
+      <thead><tr>
+        <th data-k="name">Candidate (12 V)</th><th data-k="size">Size</th><th data-k="ma" data-num>Coil at 100 %</th><th>Pull through glass</th><th data-k="w" data-num>Coils at 30 % hold</th><th data-k="cost" data-num>30 coils</th><th data-k="v">Verdict</th>
+      </tr></thead>
+      <tbody>
+        <tr data-name="P16/16" data-size="16" data-ma="167" data-w="2.6" data-cost="120" data-v="1"><td><b>P16/16 holding magnet</b><span class="small"> off-the-shelf puck</span></td><td>Ø16 × 16 mm</td><td>72 Ω · 167 mA</td><td>20 N; strong at 1.5–2 mm with a steel shoe</td><td>2.6 W</td><td>$120</td><td><span class="tag" style="--c:#2f7d32">Top pick</span></td></tr>
+        <tr data-name="Custom" data-size="14" data-ma="167" data-w="2.6" data-cost="45" data-v="2"><td><b>Custom 32 AWG + steel bar</b><span class="small"> hand-wound</span></td><td>~14 × 25 mm</td><td>72 Ω · 167 mA</td><td>Best reach; native bar shape</td><td>2.6 W</td><td>$45</td><td><span class="tag" style="--c:var(--bondi)">Best DIY</span></td></tr>
+        <tr data-name="P20/15" data-size="20" data-ma="182" data-w="2.9" data-cost="143" data-v="3"><td><b>P20/15 holding magnet</b><span class="small"> high pull</span></td><td>Ø20 × 15 mm</td><td>66 Ω · 182 mA</td><td>25–30 N; ideal for the 4 lift coils</td><td>2.9 W</td><td>$143</td><td><span class="tag" style="--c:var(--tangerine)">Lift coils</span></td></tr>
+        <tr data-name="P13/27" data-size="13" data-ma="111" data-w="1.7" data-cost="105" data-v="4"><td><b>P13/27</b><span class="small"> slim puck</span></td><td>Ø13 × 27 mm</td><td>108 Ω · 111 mA</td><td>15 N; good for tight digit spacing</td><td>1.7 W</td><td>$105</td><td><span class="tag" style="--c:var(--grape)">Compact</span></td></tr>
+        <tr data-name="P10/25" data-size="10" data-ma="67" data-w="1.0" data-cost="90" data-v="5"><td><b>P10/25 micro</b></td><td>Ø10 × 25 mm</td><td>180 Ω · 67 mA</td><td>5–10 N; weak past 1.5 mm</td><td>1.0 W</td><td>$90</td><td><span class="tag" style="--c:#8a8a8a">Too weak</span></td></tr>
+        <tr data-name="Bar" data-size="30" data-ma="300" data-w="4.7" data-cost="450" data-v="6"><td><b>Rectangular bar magnet</b><span class="small"> industrial block</span></td><td>30 × 14 × 14 mm</td><td>40 Ω · 300 mA</td><td>50–80 N; overkill</td><td>4.7 W</td><td>$450</td><td><span class="tag" style="--c:var(--strawberry)">Hot &amp; costly</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="s12-grid">
+    <div class="group pop tilt" style="--i:3"><span class="legend">Turnkey</span><p><b>23× P16/16 + 4× P20/15</b> — segments on the slim puck, lift on the strong one. All 27 at 100 % draw 4.6 A. <span class="small">~$120–170, no winding.</span></p></div>
+    <div class="group pop tilt" style="--i:4"><span class="legend">Best field, lowest cost</span><p><b>32 AWG on 1018 steel bars</b> — ~1,000 turns for ~72 Ω; the bar face is the segment shape. <span class="small">~$35–55 in materials, 3–5 h winding.</span></p></div>
+    <div class="group pop tilt" style="--i:5"><span class="legend">Guardrails</span><p>Keep rear glass ≤ 1.5 mm (cup magnets lose 50–80 % across a 1–2 mm gap). Coil R ≥ 60 Ω. Bench-test 3 samples first.</p></div>
+  </div>
+</section>
+
+<!-- 13 · ENCLOSURE ======================================================= -->
+<section class="slide s13" data-ws="3" data-app="Enclosure — Drawings" data-icon="i-box" data-status="ferrofluid-clock-enclosure-front.svg · ferrofluid-clock-enclosure-section.svg">
+  <div class="eyebrow pop" style="--i:0">Mechanical</div>
+  <h1 class="pop" style="--i:1">A wooden shell around a glass cartridge</h1>
+  <div class="s13-grid">
+    <figure class="pop" style="--i:2"><div class="well"><img src="../assets/enclosure-front.svg" alt="Enclosure front view"><button class="btn fig-btn" data-fig="../assets/enclosure-front.svg" data-figt="Enclosure — front view">Enlarge</button></div>
+      <figcaption><b>Front.</b> Liquid digits behind a white bezel, static metal colon studs, the reserve pool hidden along the bottom.</figcaption></figure>
+    <figure class="pop" style="--i:3"><div class="well"><img src="../assets/enclosure-section.svg" alt="Enclosure side section"><button class="btn fig-btn" data-fig="../assets/enclosure-section.svg" data-figt="Enclosure — side section">Enlarge</button></div>
+      <figcaption><b>Section.</b> Foam presses the cartridge flush on the coil faces; the top cap lifts off for service; rear vents carry heat out.</figcaption></figure>
+  </div>
+</section>
+
+<!-- 14 · CARTRIDGE ======================================================= -->
+<section class="slide s14" data-ws="3" data-app="Cartridge — Lab Notes" data-icon="i-flask" data-status="ferrofluid-clock-cell-prep.svg · Ferrotec EFH1 · KOH hydrophilic prep">
+  <div class="eyebrow pop" style="--i:0">The cartridge</div>
+  <h1 class="pop" style="--i:1">Keeping oil off the glass</h1>
+  <div class="s14-grid">
+    <ol class="steps">
+      <li class="pop" style="--i:2"><div><h3>Strip &amp; degrease</h3><p>Alkaline bath (KOH or lab detergent), DI-water rinse, handle by the edges.</p></div></li>
+      <li class="pop" style="--i:3"><div><h3>Make the wall hydrophilic</h3><p>The bath exposes polar –SiOH groups so water wets the glass completely. Never use Rain-X.</p></div></li>
+      <li class="pop" style="--i:4"><div><h3>Pre-fill with brine</h3><p>Wet every inner face with clear 5–15 % NaCl brine before any ferrofluid goes in.</p></div></li>
+      <li class="pop" style="--i:5"><div><h3>Inject &amp; seal</h3><p>Syringe the fluid into the liquid's centre, leave a 2–3 % air pocket, seal.</p></div></li>
+    </ol>
+    <div>
+      <div class="well pop" style="--i:6"><img src="../assets/cell-prep.svg" alt="Hydrophilic versus untreated glass" style="display:block;width:100%"></div>
+      <div class="group pop" style="--i:7"><span class="legend">Fill budget · EFH1, 440 G, 6 cP</span>
+        <div class="fill-scale">
+          <div class="zone bad" style="left:0;width:54.2%">starves</div>
+          <div class="zone ok" style="left:54.2%;width:22.9%"></div>
+          <div class="zone bad" style="left:77.1%;width:22.9%">bars bridge</div>
+          <div class="target" style="left:60.4%;width:12.5%"></div>
+          <div class="mark" style="left:66.7%"><span>16 mL</span></div>
+        </div>
+        <div class="fill-axis"><span style="left:0">0</span><span style="left:54.2%">13</span><span style="left:77.1%">18.5</span><span style="left:100%">24 mL</span></div>
+        <p class="small" style="margin:10px 0 0">~0.5 mL per bar: 10.5 mL lit at most + 4.5 mL pool + 1 mL margin. Target window 14.5–17.5 mL.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 15 · COST ============================================================ -->
+<section class="slide s15" data-ws="3" data-app="Cost Rollup" data-icon="i-coins" data-status="Ferrofluid_Clock_BOM.xlsx · estimates exclude reusable woodworking tools">
+  <div class="eyebrow pop" style="--i:0">Budget</div>
+  <h1 class="pop" style="--i:1">What it costs to build</h1>
+  <div class="bars">
+    <div class="brow pop" style="--i:2"><span class="bl">Turnkey coils</span>
+      <div class="well bar"><i style="--n:0;--c:var(--bondi);flex:62">$62</i><i style="--n:1;--c:var(--strawberry);flex:145">$145</i><i style="--n:2;--c:var(--grape);flex:50">$50</i><i style="--n:3;--c:var(--tangerine);flex:85">$85</i><i style="--n:4;--c:var(--lime);flex:60">$60</i></div>
+      <b class="tot">$402</b></div>
+    <div class="brow pop" style="--i:3"><span class="bl">DIY wound coils</span>
+      <div class="well bar"><i style="--n:5;--c:var(--bondi);flex:62">$62</i><i style="--n:0;--c:var(--strawberry);flex:55">$55</i><i style="--n:1;--c:var(--grape);flex:50">$50</i><i style="--n:2;--c:var(--tangerine);flex:85">$85</i><i style="--n:3;--c:var(--lime);flex:60">$60</i><i class="gap" style="flex:90"></i></div>
+      <b class="tot">$312</b></div>
+    <div class="bkey pop" style="--i:4"><span><i style="--c:var(--bondi)"></i>Electronics, PCB &amp; assembly</span><span><i style="--c:var(--strawberry)"></i>Coils + steel backplate</span><span><i style="--c:var(--grape)"></i>Glass cartridge + fluid</span><span><i style="--c:var(--tangerine)"></i>Hydrophilic prep kit</span><span><i style="--c:var(--lime)"></i>Wood shell + 12 V brick</span></div>
+  </div>
+  <div class="s15-tiles">
+    <div class="tile tilt pop" style="--i:5"><div class="num">−$90</div><div class="lbl">winding the coils yourself (22 %)</div></div>
+    <div class="tile tilt pop" style="--i:6"><div class="num">~$23</div><div class="lbl">qualification rig first: 3 sample coils + a clip-together test cell</div></div>
+    <div class="tile tilt pop" style="--i:7"><div class="num">$9<small>/yr</small></div><div class="lbl">to run 24/7 at 30 % hold</div></div>
+    <div class="tile tilt pop" style="--i:8"><div class="num">$3.60</div><div class="lbl">whole 8 A power section, per board</div></div>
+  </div>
+</section>
+
+<!-- 16 · NEXT ============================================================ -->
+<section class="slide s16" data-ws="3" data-app="Bring-Up Checklist" data-icon="i-check" data-status="Ferrofluid_Clock_BOM.xlsx · 'Decisions &amp; Bring-Up' tab · ticks are saved in this browser">
+  <div class="eyebrow pop" style="--i:0">Next</div>
+  <h1 class="pop" style="--i:1">Bring-up, in order</h1>
+  <div class="s16-grid">
+    <div class="group pop" style="--i:2"><span class="legend">Board bring-up</span>
+      <div class="bring" id="bring">
+        <label class="check"><input type="checkbox"><span class="box"></span><span><b>Power alone.</b> No DevKit, no coils, JP1 open — check +12 V after Q33 and 3.33 V at the buck.</span></label>
+        <label class="check"><input type="checkbox"><span class="box"></span><span><b>Fit &amp; flash the ESP32.</b> First USB flash with 12 V unplugged; close JP1; OTA after that.</span></label>
+        <label class="check"><input type="checkbox"><span class="box"></span><span><b>Boot-safe /OE.</b> /OE stays high and every gate low through power-up, boot and reset.</span></label>
+        <label class="check"><input type="checkbox"><span class="box"></span><span><b>One coil on the scope.</b> Low duty; check +12 V ripple, drain clamping, and that SR_CLK at U3 rises cleanly.</span></label>
+        <label class="check"><input type="checkbox"><span class="box"></span><span><b>Tune &amp; sweep.</b> Measure slip per segment, set hold to 1.2–1.4× slip, run the full sweep.</span></label>
+      </div>
+    </div>
+    <div>
+      <div class="group pop" style="--i:3"><span class="legend">Still open</span>
+        <ul class="open">
+          <li><span class="tag" style="--c:var(--strawberry)">O1</span> Confirm the brick's 5.5 × 2.5 mm centre-positive plug.</li>
+          <li><span class="tag" style="--c:var(--strawberry)">O7</span> Measure real coils: R, L, pickup / slip, 1-hour soak under 45 °C.</li>
+          <li><span class="tag" style="--c:#8a8a8a">O2</span> Decide on the optional GPIO26 coil-rail kill switch.</li>
+        </ul>
+      </div>
+      <div class="s16-done pop" style="--i:4">
+        <span class="tag" style="--c:#2f7d32">Schematic 186 parts</span><span class="tag" style="--c:#2f7d32">Layout DRC 0 / 0</span><span class="tag" style="--c:#2f7d32">Firmware 28 / 28</span><span class="tag" style="--c:#2f7d32">Fab files ready</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 · END ============================================================= -->
+<section class="slide s17 bare" data-ws="3" data-app="" data-icon="" data-status="" data-bare>
+  <div class="s17-in">
+    <p class="s17-t">It's now safe to watch the clock.</p>
+    <p class="s17-s">Ferrofluid Desk Clock &nbsp;·&nbsp; Rev B &nbsp;·&nbsp; press ← to go back</p>
+  </div>
+</section>
+
+      </div>
+      <div class="statusbar"><span id="sLeft"></span><span id="sRight"></span></div>
+    </div>
+
+    <!-- slide index ("start menu") -->
+    <div id="menu" role="dialog" aria-label="Slide index"><div class="banner"><span><b>Ferrofluid</b> Clock</span></div><ol id="menuList"></ol></div>
+
+    <!-- figure viewer -->
+    <div id="viewer" role="dialog" aria-label="Figure viewer">
+      <div class="win">
+        <div class="titlebar"><svg class="ticon"><use href="#i-pic"/></svg><span class="ttext" id="vTitle">Figure</span>
+          <span class="tbtns"><span aria-hidden="true"><svg><use href="#g-min"/></svg></span><span aria-hidden="true"><svg><use href="#g-max"/></svg></span><span id="vClose" role="button" aria-label="Close" tabindex="0"><svg><use href="#g-close"/></svg></span></span></div>
+        <div class="win-body"><img id="vImg" alt=""></div>
+      </div>
+    </div>
+
+    <!-- front panel -->
+    <div id="panel">
+      <div class="pclock" aria-label="Current time"><span class="t" id="pTime">--:--</span><span class="d" id="pDate"></span></div>
+      <div class="sep"></div>
+      <div class="ws" id="ws"></div>
+      <div class="sep"></div>
+      <div class="nav">
+        <button class="btn sq" id="prev" aria-label="Previous slide">◀</button>
+        <div class="counter" id="counter">01 / 17</div>
+        <button class="btn sq" id="next" aria-label="Next slide">▶</button>
+      </div>
+      <div class="sep"></div>
+      <button class="btn" id="menuBtn" aria-haspopup="dialog">☰ Slides</button>
+      <button class="btn sq" id="fsBtn" aria-label="Full screen" title="Full screen (F)">⛶</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

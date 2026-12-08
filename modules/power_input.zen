@@ -1,0 +1,303 @@
+"""
+Page 2 — 12 V High-Current Barrel-Jack Input (8 A Continuous), PMOS Reverse Polarity Protection,
++12 V Coil Rail & Voltage Sense
+
+Architecture (sized for all 27–32 coils @ 100% continuous, up to 7.77 A worst-case cold):
+  J1 (Same Sky PJ-063BH 5.5x2.5 mm 8 A 24 V shielded DC barrel jack, C3095900; PSU provides OCP — no fuse)
+    -> High-Side PMOS Reverse Polarity Protection:
+         Q1 (AOS AOD403 TO-252 P-MOSFET -30 V -70 A 6.5 mOhm typ / 8.0 mOhm max, Vgs +-25 V, C28969)
+         + D1 (BZT52C15 15 V SOD-123 Zener clamp across S-G, C2104)
+         + R4 (10 kOhm 0805 gate pull-down to GND, C17414)
+    -> D2 (SMBJ15A 24.4 V clamp TVS) + C1/C1B (2x 470 uF Rubycon ZLH = 940 uF, 2.66 A rms)
+       + C2/C3 (2x 22 uF 1206) -> +12V Rail (96 W continuous / 8 A rated)
+  Taps:
+    - R5 (100k) / R6 (10k) + C10 (100nF) -> V12_SENSE (1.09 V @ 12 V -> ESP32 GPIO34 ADC1)
+    - R7 (10k) + LED1 (Green 0805) -> optional +12V indicator (~1 mA)
+  C11 (100nF 0805, +12V to GND) sits among the shift-register bus vias near U4 (SR_CHAIN_12/23,
+  SR_LATCH, SR_OE_N). On B.Cu those nets reference the +12V plane (In2) instead of GND (In1), so their
+  return current crosses between the planes at each via; C11 gives it a short path there instead of the
+  22 uF bulk caps 46 mm away. SR_CLK itself stays on F.Cu over the GND plane end to end (no vias).
+"""
+
+load("@stdlib/checks.zen", "voltage_within")
+load("@stdlib/units.zen", "Voltage")
+load("../lib/lcsc.zen", "lcsc_component")
+
+V12_OUT = io(Power(voltage="12V"))
+V12_SENSE = io(Net)
+GND = io(Ground)
+
+# Verify sense divider output stays safely below ESP32 ADC1 3.3V limit even at SMBJ15A 24.4V clamp.
+_sense_ratio = 10.0 / (100.0 + 10.0)
+_v_sense_nom = 12.0 * _sense_ratio
+_v_sense_clamp = 24.4 * _sense_ratio
+check(_v_sense_nom > 1.0 and _v_sense_nom < 1.2, "Nominal +12V sense divider should be ~1.09V")
+check(_v_sense_clamp < 3.0, "Clamped +12V sense voltage must stay safely below 3.3V ESP32 GPIO34 max")
+
+# Verify AOD403 Vgs clamp margin and conduction loss at 10A continuous.
+_q1_vgs_max_v = 25.0  # AOD403 abs max Vgs = +-25V
+_d1_zener_v = 15.0  # BZT52C15 clamps |Vgs| <= 15V during 24.4V TVS surge
+check(_d1_zener_v < 0.75 * _q1_vgs_max_v, "Zener clamp must hold |Vgs| well below AOD403 +-25V rating")
+_q1_rds_hot_ohm = 0.009  # AOD403 6.5 mOhm typ @ 25C -> ~9.0 mOhm hot
+_q1_p_10a_w = 10.0 * 10.0 * _q1_rds_hot_ohm
+check(_q1_p_10a_w <= 1.2, "Q1 conduction loss at 10A continuous should remain manageable on TO-252 pad")
+
+voltage_within("10.8V to 15.0V", name="v12_rail_check")(V12_OUT)
+
+# Internal protected-input chain nets
+V12_RAW = Net("V12_RAW")
+Q1_GATE = Net("Q1_GATE")
+LED1_A = Net("LED1_A")
+
+# ---------------------------------------------------------------------------
+# 1. High-Current DC Power Barrel Jack (5.5 x 2.5 mm, 8 A / 24 V Shielded TH)
+#    Same Sky (CUI) PJ-063BH (C3095900): Pin 1 = Center (+), Pin 2 = Sleeve (-), Pin 0 = Shield (GND)
+#    External 12 V / 8 A+ PSU brick provides built-in OCP (no board fuse)
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="J1",
+    prefix="J",
+    symbol_name="J_BarrelJack_5.5x2.5mm_8A_PJ063BH_C3095900",
+    footprint_file="DC-IN_PJ-063BH.kicad_mod",
+    mpn="PJ-063BH",
+    manufacturer="Same Sky (CUI Devices)",
+    lcsc="C3095900",
+    value="PJ-063BH (8A 5.5x2.5)",
+    pins={
+        "+": V12_RAW,
+        "-": GND,
+        "SH": GND,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# 2. High-Side PMOS Reverse Polarity Protection (Simple, Cheap, Easy to Hand-Solder)
+#    AOS AOD403 (TO-252, -30 V, -70 A, 6.5 mOhm typ, Vgs +-25 V)
+#    + BZT52C15 (15 V Zener, S-G clamp) + 10 kOhm pull-down
+#    D = Input (V12_RAW), S = Protected +12V (body diode D -> S)
+#    ~0.20 W @ 4.7 A (27 coils) | ~0.39 W @ 6.6 A (32 coils) | ~0.90 W @ 10 A cont.
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="Q1",
+    prefix="Q",
+    symbol_name="Q_PMOS_AOD403_TO252_C28969",
+    footprint_file="TO-252-2.kicad_mod",
+    mpn="AOD403",
+    manufacturer="Alpha & Omega Semiconductor",
+    lcsc="C28969",
+    value="AOD403",
+    pins={
+        "D": V12_RAW,
+        "S": V12_OUT,
+        "G": Q1_GATE,
+    },
+)
+
+# 15 V Zener across Q1 Source-Gate: protects Vgs during 24.4 V TVS clamp surges
+lcsc_component(
+    name="D1",
+    prefix="D",
+    symbol_name="D_Zener_15V_BZT52C15_SOD123_C2104",
+    footprint_file="SOD-123_L2.8-W1.8-LS3.7-RD.kicad_mod",
+    mpn="BZT52C15",
+    manufacturer="Changjing (JSCJ)",
+    lcsc="C2104",
+    value="BZT52C15 (15V)",
+    pins={
+        "K": V12_OUT,
+        "A": Q1_GATE,
+    },
+)
+
+# Gate pull-down resistor: turns Q1 fully ON (Vgs = -12 V) on normal polarity
+lcsc_component(
+    name="R4",
+    prefix="R",
+    symbol_name="R_10k_1%_0805_Basic_C17414",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F1002T5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C17414",
+    value="10k 1%",
+    pins={
+        "1": Q1_GATE,
+        "2": GND,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# 3. Surge Clamp & Bulk / High-Frequency +12 V Coil-Rail Bypass
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="D2",
+    prefix="D",
+    symbol_name="D_TVS_SMBJ15A_SMB_C5353261",
+    footprint_file="SMB_L4.6-W3.6-LS5.3-RD.kicad_mod",
+    mpn="SMBJ15A",
+    manufacturer="FOSAN",
+    lcsc="C5353261",
+    value="SMBJ15A",
+    pins={
+        "K": V12_OUT,
+        "A": GND,
+    },
+)
+
+lcsc_component(
+    name="C1",
+    prefix="C",
+    symbol_name="C_470uF_25V_Electrolytic_TH_C338188",
+    footprint_file="CAP-TH_BD10.0-P5.00-D1.0-FD.kicad_mod",
+    mpn="25ZLH470MEFC10X12.5",
+    manufacturer="Rubycon",
+    lcsc="C338188",
+    value="470uF 25V",
+    pins={
+        "1": V12_OUT,
+        "2": GND,
+    },
+)
+
+lcsc_component(
+    name="C1B",
+    prefix="C",
+    symbol_name="C_470uF_25V_Electrolytic_TH_C338188",
+    footprint_file="CAP-TH_BD10.0-P5.00-D1.0-FD.kicad_mod",
+    mpn="25ZLH470MEFC10X12.5",
+    manufacturer="Rubycon",
+    lcsc="C338188",
+    value="470uF 25V",
+    pins={
+        "1": V12_OUT,
+        "2": GND,
+    },
+)
+
+lcsc_component(
+    name="C2",
+    prefix="C",
+    symbol_name="C_22uF_25V_X5R_1206_Basic_C12891",
+    footprint_file="C1206.kicad_mod",
+    mpn="CL31A226KAHNNNE",
+    manufacturer="Samsung",
+    lcsc="C12891",
+    value="22uF 25V",
+    pins={
+        "1": V12_OUT,
+        "2": GND,
+    },
+)
+
+lcsc_component(
+    name="C3",
+    prefix="C",
+    symbol_name="C_22uF_25V_X5R_1206_Basic_C12891",
+    footprint_file="C1206.kicad_mod",
+    mpn="CL31A226KAHNNNE",
+    manufacturer="Samsung",
+    lcsc="C12891",
+    value="22uF 25V",
+    pins={
+        "1": V12_OUT,
+        "2": GND,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# 4. +12 V Voltage Sense Divider (-> ESP32 GPIO34 / ADC1)
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="R5",
+    prefix="R",
+    symbol_name="R_100k_1%_0805_Basic_C149504",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F1003T5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C149504",
+    value="100k 1%",
+    pins={
+        "1": V12_OUT,
+        "2": V12_SENSE,
+    },
+)
+
+lcsc_component(
+    name="R6",
+    prefix="R",
+    symbol_name="R_10k_1%_0805_Basic_C17414",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F1002T5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C17414",
+    value="10k 1%",
+    pins={
+        "1": V12_SENSE,
+        "2": GND,
+    },
+)
+
+lcsc_component(
+    name="C10",
+    prefix="C",
+    symbol_name="C_100nF_50V_X7R_0805_Basic_C49678",
+    footprint_file="C0805.kicad_mod",
+    mpn="CC0805KRX7R9BB104",
+    manufacturer="YAGEO",
+    lcsc="C49678",
+    value="100nF 50V",
+    pins={
+        "1": V12_SENSE,
+        "2": GND,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# 5. Optional +12 V Rail Power Indicator (~1 mA)
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="R7",
+    prefix="R",
+    symbol_name="R_10k_1%_0805_Basic_C17414",
+    footprint_file="R0805.kicad_mod",
+    mpn="0805W8F1002T5E",
+    manufacturer="UNI-ROYAL",
+    lcsc="C17414",
+    value="10k 1%",
+    pins={
+        "1": V12_OUT,
+        "2": LED1_A,
+    },
+)
+
+lcsc_component(
+    name="LED1",
+    prefix="LED",
+    symbol_name="LED_Green_0805_Basic_C2297",
+    footprint_file="LED0805-R-RD.kicad_mod",
+    mpn="KT-0805G",
+    manufacturer="KENTO",
+    lcsc="C2297",
+    value="Green LED",
+    pins={
+        "A": LED1_A,
+        "K": GND,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# 6. +12V-GND Stitching Capacitor at the Shift-Register Bus Vias near U4
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="C11",
+    prefix="C",
+    symbol_name="C_100nF_50V_X7R_0805_Basic_C49678",
+    footprint_file="C0805.kicad_mod",
+    mpn="CC0805KRX7R9BB104",
+    manufacturer="YAGEO",
+    lcsc="C49678",
+    value="100nF 50V",
+    pins={
+        "1": V12_OUT,
+        "2": GND,
+    },
+)

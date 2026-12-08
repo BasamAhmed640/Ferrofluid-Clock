@@ -1,0 +1,10 @@
+# ESP-IDF / PlatformIO / Host test build outputs
+build/
+.pio/
+sdkconfig
+sdkconfig.old
+sdkconfig.*
+!sdkconfig.defaults
+test/build/
+*.o
+*.exe

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="292" viewBox="0 0 880 292">
+  <title>Ferrofluid Clock — 12 V / 8 A Barrel-Jack Power Stage &amp; High-Side PMOS Protection</title>
+
+  <!-- Canvas match for seamless corners -->
+  <rect x="0" y="0" width="880" height="292" fill="#F4F5F3"/>
+
+  <!-- Outer clean card -->
+  <rect x="0.5" y="0.5" width="879" height="291" rx="10" fill="#FFFFFF" stroke="#C8CCC9" stroke-width="1"/>
+
+  <!-- Top Rail Label Banner -->
+  <rect x="18" y="14" width="174" height="20" rx="10" fill="#ECEAE4" stroke="#A39E92" stroke-width="1"/>
+  <text x="105" y="27.5" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#2B2925" text-anchor="middle">+12 V / 8 A INPUT &amp; COIL RAIL</text>
+  <text x="862" y="27.5" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9.5" font-weight="600" fill="#5F6662" text-anchor="end">5.5×2.5 mm 12 V / 8–10 A PSU  •  All 27–32 coils @ 100% supported (8 A continuous)</text>
+
+  <!-- ==================== TOP ROW: +12 V POWER CHAIN (4-col grid aligned with bottom) ==================== -->
+  <!-- Col 1 (18..194): J1 Same Sky PJ-063BH Barrel Jack -->
+  <rect x="18" y="46" width="176" height="72" rx="7" fill="#ECEAE4" stroke="#A39E92" stroke-width="1.2"/>
+  <text x="106" y="64" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#2B2925" text-anchor="middle">J1  DC Barrel Jack (8 A)</text>
+  <text x="106" y="80" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9.2" fill="#4A4741" text-anchor="middle">Same Sky PJ-063BH (C3095900)</text>
+  <text x="106" y="94" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.4" fill="#6D6A62" text-anchor="middle">5.5 × 2.5 mm • 8 A / 24 V TH</text>
+  <text x="106" y="108" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8" font-style="italic" fill="#854F0B" text-anchor="middle">PSU provides OCP (no board fuse)</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="194" y1="82" x2="218" y2="82" stroke="#7C837F" stroke-width="1.6"/>
+  <polygon points="223,82 215,78 215,86" fill="#7C837F"/>
+
+  <!-- Col 2 (224..402): High-Side PMOS Reverse Polarity (AOD403 + BZT52C15 + 10k) -->
+  <rect x="224" y="46" width="178" height="72" rx="7" fill="#E1EFE7" stroke="#4E8D6F" stroke-width="1.3"/>
+  <text x="313" y="64" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#183F2F" text-anchor="middle">Q1  PMOS Rev-Polarity</text>
+  <text x="313" y="80" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9.1" fill="#2A5845" text-anchor="middle">AOS AOD403 (TO-252, C28969)</text>
+  <text x="313" y="94" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.4" fill="#3D6B57" text-anchor="middle">−30 V • −70 A • 6.5 mΩ typ</text>
+  <text x="313" y="108" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8" fill="#183F2F" text-anchor="middle">+ BZT52C15 (15 V Zener) + 10 kΩ</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="402" y1="82" x2="426" y2="82" stroke="#7C837F" stroke-width="1.6"/>
+  <polygon points="431,82 423,78 423,86" fill="#7C837F"/>
+
+  <!-- Col 3 (432..626): +12 V Clamp & Bulk -->
+  <rect x="432" y="46" width="194" height="72" rx="7" fill="#FAEEDA" stroke="#BA7517" stroke-width="1.3"/>
+  <text x="529" y="64" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#6E4108" text-anchor="middle">+12 V Rail &amp; Clamp</text>
+  <text x="529" y="80" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9.2" fill="#5A3910" text-anchor="middle">SMBJ15A TVS (24.4 V clamp)</text>
+  <text x="529" y="94" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.4" fill="#6E4D22" text-anchor="middle">2× 470 µF Rubycon ZLH (940 µF)</text>
+  <text x="529" y="108" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.2" fill="#6E4D22" text-anchor="middle">C2–C3 22 µF 1206 HF bypass</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="626" y1="82" x2="646" y2="82" stroke="#4E8D6F" stroke-width="1.8"/>
+  <polygon points="651,82 643,78 643,86" fill="#4E8D6F"/>
+
+  <!-- Col 4 (652..862): Coil Rail Destination -->
+  <rect x="652" y="46" width="210" height="72" rx="7" fill="#E1EFE7" stroke="#4E8D6F" stroke-width="1.3"/>
+  <text x="757" y="65" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#183F2F" text-anchor="middle">Coil Array (+12 V Rail)</text>
+  <text x="757" y="81" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9.2" fill="#2A5845" text-anchor="middle">8 A rail (96 W continuous)</text>
+  <text x="757" y="95" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.5" fill="#3D6B57" text-anchor="middle">32 ch • 20 kHz or 100% DC</text>
+  <text x="757" y="109" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8" font-style="italic" fill="#3D6B57" text-anchor="middle">~0.39 W Q1 @ 6.6 A (~0.58 W @ 8 A)</text>
+
+  <!-- ==================== TAP JUNCTIONS FROM +12 V RAIL ==================== -->
+  <!-- Tap 1 down to 3.3 V Buck -->
+  <circle cx="496" cy="118" r="3.2" fill="#BA7517"/>
+  <path d="M 496 118 L 496 144 L 106 144 L 106 168" fill="none" stroke="#7C837F" stroke-width="1.5"/>
+  <polygon points="106,173 102,165 110,165" fill="#7C837F"/>
+
+  <!-- Tap 2 down to Voltage Sense -->
+  <circle cx="562" cy="118" r="3.2" fill="#BA7517"/>
+  <path d="M 562 118 L 562 144 L 757 144 L 757 168" fill="none" stroke="#7C837F" stroke-width="1.5"/>
+  <polygon points="757,173 753,165 761,165" fill="#7C837F"/>
+
+  <!-- Section Pill for 3.3 V Rail -->
+  <rect x="18" y="140" width="136" height="18" rx="9" fill="#E6F1FB" stroke="#5A93C8" stroke-width="1"/>
+  <text x="86" y="152.5" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.8" font-weight="700" fill="#15416E" text-anchor="middle">3.3 V LOGIC RAIL</text>
+
+  <!-- Section Pill for Sense -->
+  <rect x="652" y="140" width="122" height="18" rx="9" fill="#E7E8F6" stroke="#7275C9" stroke-width="1"/>
+  <text x="713" y="152.5" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.8" font-weight="700" fill="#262866" text-anchor="middle">VOLTAGE SENSE</text>
+
+  <!-- ==================== BOTTOM ROW: 3.3 V BUCK + SENSE ==================== -->
+  <!-- Box B1: U1 LMR51430 -->
+  <rect x="18" y="174" width="176" height="98" rx="7" fill="#E6F1FB" stroke="#5A93C8" stroke-width="1.2"/>
+  <text x="106" y="193" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#15416E" text-anchor="middle">U1  TI LMR51430 Buck</text>
+  <text x="106" y="209" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9.5" fill="#28507A" text-anchor="middle">4.5–36 V in → 3.33 V / 3 A</text>
+  <text x="106" y="224" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.5" fill="#3F658C" text-anchor="middle">500 kHz sync • SOT-23-6</text>
+  <text x="106" y="238" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.5" fill="#3F658C" text-anchor="middle">R2/R3: 100 k / 22 k 1% (0805)</text>
+  <text x="106" y="253" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.2" fill="#3F658C" text-anchor="middle">C4 22 µF + C5/C6 100 nF</text>
+
+  <!-- Arrow B1->B2 -->
+  <line x1="194" y1="223" x2="218" y2="223" stroke="#5A93C8" stroke-width="1.6"/>
+  <polygon points="223,223 215,219 215,227" fill="#5A93C8"/>
+
+  <!-- Box B2: L1 & Output Filter -->
+  <rect x="224" y="174" width="178" height="98" rx="7" fill="#E6F1FB" stroke="#5A93C8" stroke-width="1.2"/>
+  <text x="313" y="193" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#15416E" text-anchor="middle">L1  Filter &amp; Burst Caps</text>
+  <text x="313" y="209" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9.5" fill="#28507A" text-anchor="middle">5.6 µH shielded (6 × 6 mm)</text>
+  <text x="313" y="224" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.5" fill="#3F658C" text-anchor="middle">Sunlord SWPA6045 (C96960)</text>
+  <text x="313" y="238" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.5" fill="#3F658C" text-anchor="middle">C7/C8 22 µF + C9 100 µF TH</text>
+  <text x="313" y="253" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8" font-style="italic" fill="#854F0B" text-anchor="middle">Extend L1 pads +1 mm for iron</text>
+
+  <!-- Arrow B2->B3 -->
+  <line x1="402" y1="223" x2="426" y2="223" stroke="#5A93C8" stroke-width="1.6"/>
+  <polygon points="431,223 423,219 423,227" fill="#5A93C8"/>
+
+  <!-- Box B3: JP1 & Logic Loads -->
+  <rect x="432" y="174" width="194" height="98" rx="7" fill="#E7E8F6" stroke="#7275C9" stroke-width="1.2"/>
+  <text x="529" y="193" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#262866" text-anchor="middle">JP1 → 3.3 V Logic Loads</text>
+  <text x="529" y="209" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9.5" fill="#3A3C7A" text-anchor="middle">ESP32 DevKit 3V3 pin</text>
+  <text x="529" y="224" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.5" fill="#4D4F85" text-anchor="middle">Bypasses onboard AMS1117</text>
+  <text x="529" y="238" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.5" fill="#4D4F85" text-anchor="middle">Powers 4× 74HC595D + RTC</text>
+  <text x="529" y="253" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8" font-weight="600" fill="#8C2D15" text-anchor="middle">Open JP1 during USB flashing</text>
+
+  <!-- Box B4: Sense Divider -->
+  <rect x="652" y="174" width="210" height="98" rx="7" fill="#E7E8F6" stroke="#7275C9" stroke-width="1.2"/>
+  <text x="757" y="193" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#262866" text-anchor="middle">R5 / R6  +12 V Sense</text>
+  <text x="757" y="209" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9.5" fill="#3A3C7A" text-anchor="middle">100 k / 10 k 1% → GPIO34</text>
+  <text x="757" y="224" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.5" fill="#4D4F85" text-anchor="middle">ADC1 (usable with Wi-Fi on)</text>
+  <text x="757" y="238" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.5" fill="#4D4F85" text-anchor="middle">12 V reads ~1.09 V • C10 100 nF</text>
+  <text x="757" y="253" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.2" fill="#4D4F85" text-anchor="middle">Detects wrong or sagging PSU</text>
+</svg>

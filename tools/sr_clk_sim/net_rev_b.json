@@ -1,0 +1,52 @@
+{
+ "board": "C:\\Users\\basam\\AppData\\Local\\Temp\\claude\\33c2dec9db7acdcd\\2e013f70-d46f-4305-a1e0-95c5f4c0459b\\scratchpad\\proj4\\Ferrofluid_CLOCK\\Ferrofluid_CLOCK.kicad_pcb",
+ "source": "R70_2",
+ "loads": {
+  "U1": "U1_11",
+  "U2": "U2_11",
+  "U3": "U3_11",
+  "U4": "U4_11"
+ },
+ "lines": [
+  [
+   "n5",
+   "U4_11",
+   14.439,
+   "F"
+  ],
+  [
+   "R70_2",
+   "U1_11",
+   33.933,
+   "F"
+  ],
+  [
+   "n6",
+   "n5",
+   43.275,
+   "F"
+  ],
+  [
+   "U2_11",
+   "n6",
+   36.649,
+   "F"
+  ],
+  [
+   "R70_2",
+   "n6",
+   4.619,
+   "F"
+  ],
+  [
+   "n5",
+   "U3_11",
+   47.209,
+   "F"
+  ]
+ ],
+ "vias": [],
+ "length_mm": {
+  "F": 180.1
+ }
+}

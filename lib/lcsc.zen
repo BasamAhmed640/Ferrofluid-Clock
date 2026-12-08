@@ -1,0 +1,34 @@
+"""
+Local component helpers backed by the user's LCSC_PARTS KiCad symbol and footprint library.
+"""
+
+SYM_LIB = "../lib/LCSC_PARTS.kicad_sym"
+FP_DIR = "../lib/LCSC_PARTS.pretty/"
+
+
+def lcsc_component(
+    name: str,
+    prefix: str,
+    symbol_name: str,
+    footprint_file: str,
+    mpn: str,
+    manufacturer: str,
+    lcsc: str,
+    value: str,
+    pins: dict,
+    dnp: bool = False,
+):
+    """Instantiate a Component backed by LCSC_PARTS.kicad_sym and LCSC_PARTS.pretty."""
+    return Component(
+        name=name,
+        prefix=prefix,
+        part=Part(mpn=mpn, manufacturer=manufacturer),
+        symbol=Symbol(SYM_LIB, name=symbol_name),
+        footprint=File(FP_DIR + footprint_file),
+        pins=pins,
+        dnp=dnp,
+        properties={
+            "Value": value,
+            "LCSC": lcsc,
+        },
+    )

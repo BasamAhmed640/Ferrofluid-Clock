@@ -1,0 +1,10 @@
+idf_component_register(
+    SRCS
+        "src/pwm_composer.cpp"
+        "src/digit_fsm.cpp"
+        "src/safety.cpp"
+        "src/bm8563_codec.cpp"
+        "src/uart_protocol.cpp"
+    INCLUDE_DIRS
+        "include"
+)

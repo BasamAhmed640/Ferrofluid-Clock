@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="530" height="212" viewBox="0 0 530 212">
+  <title>Ferrofluid cell wall interface — hydrophilic vs untreated glass</title>
+
+  <!-- Slide canvas match for seamless rounded corners -->
+  <rect x="0" y="0" width="530" height="212" fill="#F4F5F3"/>
+
+  <!-- Outer card background -->
+  <rect x="0.5" y="0.5" width="529" height="211" rx="10" fill="#FFFFFF" stroke="#C8CCC9" stroke-width="1"/>
+
+  <!-- Card header -->
+  <text x="18" y="23" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="11.5" font-weight="700" fill="#141A17">Wall-interface physics — why hydrophilic glass prevents staining</text>
+  <line x1="18" y1="31" x2="512" y2="31" stroke="#E8EAE7" stroke-width="1"/>
+
+  <!-- Center divider -->
+  <line x1="265" y1="40" x2="265" y2="198" stroke="#E5E7E4" stroke-width="1"/>
+
+  <!-- ==================== LEFT: HYDROPHILIC GLASS (TARGET) ==================== -->
+  <!-- Status pill -->
+  <rect x="18" y="40" width="166" height="20" rx="10" fill="#E1EFE7" stroke="#4E8D6F" stroke-width="1"/>
+  <text x="101" y="53.5" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#183F2F" text-anchor="middle">✓  Hydrophilic glass (target)</text>
+
+  <!-- Suspension liquid cavity -->
+  <rect x="44" y="72" width="204" height="92" rx="4" fill="#E6F1FB" stroke="#A6C8E8" stroke-width="1"/>
+
+  <!-- Continuous aqueous barrier film hugging inner glass wall -->
+  <rect x="44" y="72.5" width="7.5" height="91" fill="#89C2F0" stroke="#185FA5" stroke-width="0.75"/>
+
+  <!-- Back glass pane -->
+  <rect x="30" y="72" width="14" height="92" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+
+  <!-- Magnetic pole piece behind glass -->
+  <rect x="16" y="100" width="14" height="36" rx="1" fill="#888780" stroke="#5F5E5A" stroke-width="1"/>
+
+  <!-- Subtle magnetic attraction lines -->
+  <path d="M 32 110 C 44 108, 50 109, 55 111" fill="none" stroke="#993C1D" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+  <path d="M 32 118 L 54 118" fill="none" stroke="#993C1D" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+  <path d="M 32 126 C 44 128, 50 127, 55 125" fill="none" stroke="#993C1D" stroke-width="0.9" stroke-dasharray="2.5 2"/>
+
+  <!-- Beaded hydrophobic ferrofluid droplet (separated cleanly from glass by blue film!) -->
+  <path d="M 55 104 C 55 96, 68 95, 79 101 C 88 106, 91 112, 91 118 C 91 124, 88 130, 79 135 C 68 141, 55 140, 55 132 C 53.5 124, 53.5 112, 55 104 Z" fill="#222422"/>
+  <!-- Subtle glossy highlight on droplet -->
+  <path d="M 65 103 C 73 102, 81 107, 83 114" fill="none" stroke="#555A56" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Up/down glide arrows showing clean motion -->
+  <line x1="100" y1="101" x2="100" y2="135" stroke="#185FA5" stroke-width="1" stroke-dasharray="2 2"/>
+  <polygon points="100,97 97,102 103,102" fill="#185FA5"/>
+  <polygon points="100,139 97,134 103,134" fill="#185FA5"/>
+
+  <!-- Labels & leader lines (Left) -->
+  <text x="23" y="68" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.5" font-weight="600" fill="#5F5E5A" text-anchor="middle">Pole</text>
+  <text x="37" y="174" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.5" font-weight="600" fill="#5F5E5A" text-anchor="middle">Glass</text>
+
+  <!-- Callout: Aqueous barrier film -->
+  <line x1="48" y1="84" x2="118" y2="84" stroke="#185FA5" stroke-width="0.9"/>
+  <circle cx="48" cy="84" r="2.2" fill="#185FA5"/>
+  <text x="122" y="87" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9" font-weight="700" fill="#15416E">Aqueous barrier film</text>
+  <text x="122" y="97.5" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.2" fill="#4B6680">Polar water clings to –SiOH</text>
+
+  <!-- Callout: Beaded ferrofluid -->
+  <line x1="90" y1="120" x2="118" y2="120" stroke="#2C2C2A" stroke-width="0.9"/>
+  <circle cx="90" cy="120" r="2.2" fill="#2C2C2A" stroke="#FFFFFF" stroke-width="0.6"/>
+  <text x="122" y="122" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9" font-weight="700" fill="#141A17">Ferrofluid droplet</text>
+  <text x="122" y="132.5" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.2" fill="#5F6662">High contact angle; glides</text>
+  <text x="122" y="142.5" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.2" fill="#5F6662">cleanly across the film</text>
+
+  <!-- Polar carrier watermark -->
+  <text x="242" y="158" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8" font-style="italic" fill="#4B79A6" text-anchor="end">Clear polar carrier</text>
+
+  <!-- Left bottom summary -->
+  <text x="18" y="196" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9" font-weight="600" fill="#183F2F">Water film separates oil from glass — zero smear.</text>
+
+  <!-- ==================== RIGHT: UNTREATED / HYDROPHOBIC GLASS ==================== -->
+  <!-- Status pill -->
+  <rect x="280" y="40" width="204" height="20" rx="10" fill="#FCEAE6" stroke="#C45A3D" stroke-width="1"/>
+  <text x="382" y="53.5" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#8C2D15" text-anchor="middle">✕  Untreated or hydrophobic glass</text>
+
+  <!-- Suspension liquid cavity -->
+  <rect x="306" y="72" width="206" height="92" rx="4" fill="#E6F1FB" stroke="#A6C8E8" stroke-width="1"/>
+
+  <!-- Back glass pane -->
+  <rect x="292" y="72" width="14" height="92" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="1"/>
+
+  <!-- Magnetic pole piece behind glass -->
+  <rect x="278" y="100" width="14" height="36" rx="1" fill="#888780" stroke="#5F5E5A" stroke-width="1"/>
+
+  <!-- Stain residue trail clinging along inner glass wall -->
+  <rect x="306" y="76" width="5.5" height="84" rx="2" fill="#2C2C2A" fill-opacity="0.32"/>
+  <path d="M 306 78 C 314 82, 311 90, 306 95 Z" fill="#2C2C2A" fill-opacity="0.48"/>
+  <path d="M 306 138 C 314 143, 312 152, 306 158 Z" fill="#2C2C2A" fill-opacity="0.48"/>
+
+  <!-- Flattened, wetting ferrofluid directly smeared onto glass wall -->
+  <path d="M 306 94 C 315 95, 326 104, 327 118 C 326 132, 315 141, 306 142 Z" fill="#222422"/>
+  <path d="M 314 106 C 319 111, 320 119, 317 127" fill="none" stroke="#555A56" stroke-width="1.6" stroke-linecap="round"/>
+
+  <!-- Labels & leader lines (Right) -->
+  <text x="285" y="68" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.5" font-weight="600" fill="#5F5E5A" text-anchor="middle">Pole</text>
+  <text x="299" y="174" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.5" font-weight="600" fill="#5F5E5A" text-anchor="middle">Glass</text>
+
+  <!-- Callout: Stain trail -->
+  <line x1="311" y1="86" x2="362" y2="86" stroke="#8C2D15" stroke-width="0.9"/>
+  <circle cx="311" cy="86" r="2.2" fill="#8C2D15"/>
+  <text x="366" y="88" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9" font-weight="700" fill="#8C2D15">Permanent stain trail</text>
+  <text x="366" y="98.5" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.2" fill="#785146">Fe₃O₄ nanoparticles anchor</text>
+  <text x="366" y="108.5" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.2" fill="#785146">onto residue or coatings</text>
+
+  <!-- Callout: Direct oil wetting -->
+  <line x1="325" y1="124" x2="362" y2="124" stroke="#2C2C2A" stroke-width="0.9"/>
+  <circle cx="325" cy="124" r="2.2" fill="#2C2C2A"/>
+  <text x="366" y="126" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9" font-weight="700" fill="#141A17">Direct oil wetting</text>
+  <text x="366" y="136.5" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.2" fill="#5F6662">Droplet flattens &amp; sticks</text>
+  <text x="366" y="146.5" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="8.2" fill="#5F6662">when pulled by the pole</text>
+
+  <!-- Right bottom summary -->
+  <text x="280" y="196" font-family="Noto Sans, Liberation Sans, DejaVu Sans, sans-serif" font-size="9" font-weight="600" fill="#8C2D15">Avoid hydrophobic sprays (Rain-X) — they attract oil.</text>
+</svg>

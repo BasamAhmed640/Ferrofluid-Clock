@@ -1,0 +1,12 @@
+[workspace]
+repository = "github.com/basam/ferrofluid-clock"
+pcb-version = "0.4"
+vendor = ["code.diode.computer/**"]
+
+[board]
+name = "Ferrofluid_CLOCK"
+path = "Ferrofluid_CLOCK.zen"
+description = "Ferrofluid 7-Segment Desk Clock — 12 V coil rail, 3.33 V LMR51430 buck, ESP32-S & 32-channel low-side coil drivers."
+
+[access]
+allow = ["*"]

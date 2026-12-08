@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<title>Ferrofluid clock enclosure, front view</title>
+<text x="40.0" y="18.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#5F5E5A" text-anchor="start">Front view, coils shown through the glass</text>
+<rect x="40.0" y="110.0" width="560.0" height="270.0" rx="14" fill="#FAC775" stroke="#854F0B" stroke-width="1"/>
+<rect x="58.0" y="124.0" width="524.0" height="242.0" rx="10" fill="#FFFFFF" stroke="#5F5E5A" stroke-width="1"/>
+<rect x="86.0" y="146.0" width="468.0" height="154.0" rx="12" fill="#FCFCFA" stroke="#888780" stroke-width="1.2"/>
+<rect x="80.0" y="380.0" width="40.0" height="8.0" rx="2" fill="#444441" stroke="none"/>
+<rect x="520.0" y="380.0" width="40.0" height="8.0" rx="2" fill="#444441" stroke="none"/>
+<rect x="153.0" y="164.0" width="12.0" height="51.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="153.0" y="224.0" width="12.0" height="51.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="152.0" y="163.0" width="14.0" height="120.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<rect x="204.0" y="164.0" width="42.0" height="12.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="204.0" y="217.0" width="42.0" height="12.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="204.0" y="270.0" width="42.0" height="12.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="191.0" y="177.0" width="12.0" height="39.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="191.0" y="230.0" width="12.0" height="39.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="247.0" y="177.0" width="12.0" height="39.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="247.0" y="230.0" width="12.0" height="39.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="190.0" y="163.0" width="70.0" height="14.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<rect x="246.0" y="163.0" width="14.0" height="67.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<rect x="190.0" y="269.0" width="70.0" height="14.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<rect x="190.0" y="216.0" width="14.0" height="67.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<rect x="190.0" y="216.0" width="70.0" height="14.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<rect x="338.0" y="164.0" width="42.0" height="12.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="338.0" y="217.0" width="42.0" height="12.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="338.0" y="270.0" width="42.0" height="12.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="325.0" y="177.0" width="12.0" height="39.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="325.0" y="230.0" width="12.0" height="39.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="381.0" y="177.0" width="12.0" height="39.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="381.0" y="230.0" width="12.0" height="39.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="380.0" y="163.0" width="14.0" height="67.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<rect x="380.0" y="216.0" width="14.0" height="67.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<rect x="324.0" y="163.0" width="14.0" height="67.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<rect x="324.0" y="216.0" width="70.0" height="14.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<rect x="432.0" y="164.0" width="42.0" height="12.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="432.0" y="217.0" width="42.0" height="12.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="432.0" y="270.0" width="42.0" height="12.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="419.0" y="177.0" width="12.0" height="39.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="419.0" y="230.0" width="12.0" height="39.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="475.0" y="177.0" width="12.0" height="39.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="475.0" y="230.0" width="12.0" height="39.0" rx="4" fill="none" stroke="#888780" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="418.0" y="163.0" width="70.0" height="14.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<rect x="474.0" y="216.0" width="14.0" height="67.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<rect x="418.0" y="269.0" width="70.0" height="14.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<rect x="418.0" y="163.0" width="14.0" height="67.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<rect x="418.0" y="216.0" width="70.0" height="14.0" rx="7" fill="#2C2C2A" stroke="none"/>
+<circle cx="292" cy="203" r="6.5" fill="#888780" stroke="#5F5E5A" stroke-width="1"/>
+<circle cx="292" cy="243" r="6.5" fill="#888780" stroke="#5F5E5A" stroke-width="1"/>
+<rect x="110.0" y="318.0" width="420.0" height="22.0" rx="11" fill="#2C2C2A" fill-opacity="0.35" stroke="none"/>
+<rect x="139.0" y="314.0" width="40.0" height="28.0" rx="6" fill="none" stroke="#993C1D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="205.0" y="314.0" width="40.0" height="28.0" rx="6" fill="none" stroke="#993C1D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="339.0" y="314.0" width="40.0" height="28.0" rx="6" fill="none" stroke="#993C1D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<rect x="433.0" y="314.0" width="40.0" height="28.0" rx="6" fill="none" stroke="#993C1D" stroke-width="1.2" stroke-dasharray="4 3"/>
+<circle cx="49.0" cy="245.0" r="10" fill="#2C2C2A" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="49.0" y="249.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<circle cx="72.0" cy="330.0" r="10" fill="#2C2C2A" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="72.0" y="334.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<line x1="225.0" y1="135.0" x2="225.0" y2="163.0" stroke="#2C2C2A" stroke-width="1"/>
+<circle cx="225.0" cy="163.0" r="2.5" fill="#2C2C2A"/>
+<circle cx="225.0" cy="135.0" r="10" fill="#2C2C2A" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="225.0" y="139.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<line x1="359.0" y1="135.0" x2="359.0" y2="165.0" stroke="#2C2C2A" stroke-width="1"/>
+<circle cx="359.0" cy="165.0" r="2.5" fill="#2C2C2A"/>
+<circle cx="359.0" cy="135.0" r="10" fill="#2C2C2A" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="359.0" y="139.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<line x1="292.0" y1="135.0" x2="292.0" y2="196.0" stroke="#2C2C2A" stroke-width="1"/>
+<circle cx="292.0" cy="196.0" r="2.5" fill="#2C2C2A"/>
+<circle cx="292.0" cy="135.0" r="10" fill="#2C2C2A" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="292.0" y="139.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<line x1="556.0" y1="329.0" x2="530.0" y2="329.0" stroke="#2C2C2A" stroke-width="1"/>
+<circle cx="530.0" cy="329.0" r="2.5" fill="#2C2C2A"/>
+<circle cx="556.0" cy="329.0" r="10" fill="#2C2C2A" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="556.0" y="333.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<line x1="300.0" y1="356.0" x2="240.0" y2="342.0" stroke="#2C2C2A" stroke-width="1"/>
+<circle cx="240.0" cy="342.0" r="2.5" fill="#2C2C2A"/>
+<circle cx="300.0" cy="356.0" r="10" fill="#2C2C2A" stroke="#FFFFFF" stroke-width="1.5"/>
+<text x="300.0" y="360.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<circle cx="652" cy="150" r="10" fill="#2C2C2A"/>
+<text x="652.0" y="154.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="672.0" y="155.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#2C2C2A" text-anchor="start">Wood shell</text>
+<circle cx="652" cy="190" r="10" fill="#2C2C2A"/>
+<text x="652.0" y="194.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="672.0" y="195.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#2C2C2A" text-anchor="start">White bezel</text>
+<circle cx="652" cy="230" r="10" fill="#2C2C2A"/>
+<text x="652.0" y="234.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="672.0" y="235.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#2C2C2A" text-anchor="start">Ferrofluid digits</text>
+<circle cx="652" cy="270" r="10" fill="#2C2C2A"/>
+<text x="652.0" y="274.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="672.0" y="275.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#2C2C2A" text-anchor="start">Pole pieces behind glass</text>
+<circle cx="652" cy="310" r="10" fill="#2C2C2A"/>
+<text x="652.0" y="314.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="672.0" y="315.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#2C2C2A" text-anchor="start">Colon studs, static</text>
+<circle cx="652" cy="350" r="10" fill="#2C2C2A"/>
+<text x="652.0" y="354.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="672.0" y="355.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#2C2C2A" text-anchor="start">Hidden pool</text>
+<circle cx="652" cy="390" r="10" fill="#2C2C2A"/>
+<text x="652.0" y="394.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="672.0" y="395.0" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#2C2C2A" text-anchor="start">Lift coils</text>
+</svg>

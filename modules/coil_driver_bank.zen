@@ -1,0 +1,192 @@
+"""
+Reusable 8-Channel Low-Side Coil Driver Bank (1 Digit = 7 Segments + 1 Lift/Park Coil)
+
+Instantiated 4x in Ferrofluid_CLOCK.zen (32 channels total):
+  - Digit 0 (Hour Tens, Sheet 5):  Segments B, C + Lift/Park + 5 spare channels
+  - Digit 1 (Hour Ones, Sheet 6):  Segments A-G + Lift/Park
+  - Digit 2 (Min Tens,  Sheet 7):  Segments A-G + Lift/Park
+  - Digit 3 (Min Ones,  Sheet 8):  Segments A-G + Lift/Park
+
+Per-Bank Architecture (35 components):
+  - U_SR: Toshiba 74HC595D SOIC-16 (C431479) + C_VDD 100 nF 50 V 0805 decoupling
+  - 8x low-side coil channels (QA..QH):
+      RG0..RG7 (33 Ohm 0805, C17634) -> GATE_0..7 -> RP0..RP7 (100 kOhm 0805 to GND, C149504)
+      Q0..Q7 (AO3400A SOT-23 30 V 5.7 A, C20917; 3.3 V gate drive OK, ~2 mW @ 200 mA)
+      D0..D7 (SS14 SMA 40 V 1 A Schottky flyback, C2480; K -> +12V, A -> Drain)
+  - J_COIL: WJ15EDGVC-3.81-10P 10-pos pluggable terminal block (C31932)
+      Pins 1-2: +12V shared high-side coil supply (~0.8 A/pin max at 100% all-coils)
+      Pins 3-9: Coil returns CH0..CH6 (Segments A..G)
+      Pin 10:   Coil return CH7 (Lift / Park coil)
+"""
+
+load("@stdlib/checks.zen", "voltage_within")
+load("../lib/lcsc.zen", "lcsc_component")
+
+V12 = io(Power(voltage="12V"))
+V3V3 = io(Power(voltage="3.33V"))
+GND = io(Ground)
+
+# Daisy-chained shift-register control bus
+is_last = config(bool, default=False)
+SR_IN = io(Net)
+SR_CLK = io(Net)
+SR_LATCH = io(Net)
+SR_OE_N = io(Net)
+SR_OUT = None if is_last else io(Net)
+
+# Verify rail safety bounds for 74HC595D (2-6V), AO3400A (30V Vds, +-12V Vgs), and SS14 (40V)
+voltage_within("3.0V to 3.6V", name="driver_v3v3_check")(V3V3)
+voltage_within("10.8V to 15.0V", name="driver_v12_check")(V12)
+
+# Verify AO3400A per-channel conduction loss at 200 mA (60 Ohm coil @ 12 V, 100% continuous)
+_fet_rds_max_ohm = 0.052  # AO3400A max Rds(on) @ Vgs = 2.5V (even lower at 3.33V)
+_fet_p_w = 0.20 * 0.20 * _fet_rds_max_ohm
+check(_fet_p_w < 0.05, "AO3400A per-channel dissipation must remain well below 50 mW")
+
+# ---------------------------------------------------------------------------
+# 1. 8-Bit Serial-In Parallel-Out Shift Register (74HC595D SOIC-16) + Bypass
+# ---------------------------------------------------------------------------
+QA_NETS = [Net("Q{}".format(i)) for i in range(8)]
+GATE_NETS = [Net("G{}".format(i)) for i in range(8)]
+DRAIN_NETS = [Net("CH{}".format(i)) for i in range(8)]
+
+lcsc_component(
+    name="U_SR",
+    prefix="U",
+    symbol_name="U_ShiftReg_74HC595D_SOIC16_C431479",
+    footprint_file="SOIC-16_3.9x9.9mm_P1.27mm.kicad_mod",
+    mpn="74HC595D",
+    manufacturer="Toshiba",
+    lcsc="C431479",
+    value="74HC595D",
+    pins={
+        "QA": QA_NETS[0],
+        "QB": QA_NETS[1],
+        "QC": QA_NETS[2],
+        "QD": QA_NETS[3],
+        "QE": QA_NETS[4],
+        "QF": QA_NETS[5],
+        "QG": QA_NETS[6],
+        "QH": QA_NETS[7],
+        "QH'": SR_OUT if SR_OUT != None else NotConnected(),
+        "SER": SR_IN,
+        "SRCLK": SR_CLK,
+        "RCLK": SR_LATCH,
+        "~{OE}": SR_OE_N,
+        "~{SRCLR}": V3V3,
+        "VCC": V3V3,
+        "GND": GND,
+    },
+)
+
+# Local 100 nF HF decoupling right at 74HC595D VCC (Pin 16)
+lcsc_component(
+    name="C_VDD",
+    prefix="C",
+    symbol_name="C_100nF_50V_X7R_0805_Basic_C49678",
+    footprint_file="C0805.kicad_mod",
+    mpn="CC0805KRX7R9BB104",
+    manufacturer="YAGEO",
+    lcsc="C49678",
+    value="100nF 50V",
+    pins={
+        "1": V3V3,
+        "2": GND,
+    },
+)
+
+# ---------------------------------------------------------------------------
+# 2. 8x Low-Side MOSFET Coil Drivers (33 Ohm + 100 kOhm + AO3400A + SS14)
+# ---------------------------------------------------------------------------
+for i in range(8):
+    # Series gate damping resistor (33 Ohm 0805)
+    lcsc_component(
+        name="RG{}".format(i),
+        prefix="R",
+        symbol_name="R_33R_1%_0805_Basic_C17634",
+        footprint_file="R0805.kicad_mod",
+        mpn="0805W8F330JT5E",
+        manufacturer="UNI-ROYAL",
+        lcsc="C17634",
+        value="33R 1%",
+        pins={
+            "1": QA_NETS[i],
+            "2": GATE_NETS[i],
+        },
+    )
+
+    # Boot-safe gate pull-down resistor (100 kOhm 0805; holds MOSFET OFF while /OE is Hi-Z)
+    lcsc_component(
+        name="RP{}".format(i),
+        prefix="R",
+        symbol_name="R_100k_1%_0805_Basic_C149504",
+        footprint_file="R0805.kicad_mod",
+        mpn="0805W8F1003T5E",
+        manufacturer="UNI-ROYAL",
+        lcsc="C149504",
+        value="100k 1%",
+        pins={
+            "1": GATE_NETS[i],
+            "2": GND,
+        },
+    )
+
+    # Low-side N-MOSFET switch (AO3400A SOT-23: 30 V, 5.7 A, 3.3 V logic-level gate)
+    lcsc_component(
+        name="Q{}".format(i),
+        prefix="Q",
+        symbol_name="Q_NMOS_AO3400A_SOT23_Basic_C20917",
+        footprint_file="SOT-23_L2.9-W1.3-P1.90-LS2.4-BR.kicad_mod",
+        mpn="AO3400A",
+        manufacturer="Alpha & Omega Semiconductor",
+        lcsc="C20917",
+        value="AO3400A",
+        pins={
+            "G": GATE_NETS[i],
+            "S": GND,
+            "D": DRAIN_NETS[i],
+        },
+    )
+
+    # Inductive flyback clamp Schottky diode (SS14 SMA: 40 V, 1 A; K -> +12V, A -> Drain)
+    lcsc_component(
+        name="D{}".format(i),
+        prefix="D",
+        symbol_name="D_Schottky_SS14_SMA_Basic_C2480",
+        footprint_file="D_SMA.kicad_mod",
+        mpn="SS14",
+        manufacturer="MDD (Microdiode)",
+        lcsc="C2480",
+        value="SS14",
+        pins={
+            "K": V12,
+            "A": DRAIN_NETS[i],
+        },
+    )
+
+# ---------------------------------------------------------------------------
+# 3. 10-Position Pluggable Coil Harness Terminal Block (1 per Digit)
+#    Pins 1-2: +12V High-Side Supply | Pins 3-9: Seg A..G | Pin 10: Lift/Park
+# ---------------------------------------------------------------------------
+lcsc_component(
+    name="J_COIL",
+    prefix="J",
+    symbol_name="J_TermBlock_10Pos_3.81mm_TH_C31932",
+    footprint_file="WJ15EDGVC-3.81-10P_1x10_P3.81mm_Vertical.kicad_mod",
+    mpn="WJ15EDGVC-3.81-10P",
+    manufacturer="Ningbo Kangnex",
+    lcsc="C31932",
+    value="10P 3.81mm Coil Block",
+    pins={
+        "Pin_1": V12,
+        "Pin_2": V12,
+        "Pin_3": DRAIN_NETS[0],
+        "Pin_4": DRAIN_NETS[1],
+        "Pin_5": DRAIN_NETS[2],
+        "Pin_6": DRAIN_NETS[3],
+        "Pin_7": DRAIN_NETS[4],
+        "Pin_8": DRAIN_NETS[5],
+        "Pin_9": DRAIN_NETS[6],
+        "Pin_10": DRAIN_NETS[7],
+    },
+)

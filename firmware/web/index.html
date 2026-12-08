@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferrofluid Clock</title>
+<style>
+  :root{--bg:#121514;--card:#1b201e;--line:#2d3632;--txt:#eef2ef;--mut:#8f9d96;--acc:#4e8d6f;--warn:#d9822b;--bad:#d94b3b}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,sans-serif;padding:16px}
+  .wrap{max-width:760px;margin:0 auto;display:grid;gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+  h1{margin:0 0 4px;font-size:20px} h2{margin:0 0 12px;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+  .clock{display:flex;justify-content:center;align-items:center;gap:16px;padding:18px;background:#f4f5f3;border-radius:10px;color:#141514;font-size:54px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
+  .stat{background:#141816;border:1px solid var(--line);border-radius:8px;padding:10px}
+  .stat b{display:block;font-size:20px;margin-top:2px}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+  label{color:var(--mut);font-size:13px;min-width:130px}
+  input,select,button{background:#141816;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:14px}
+  button{cursor:pointer;font-weight:600;background:var(--acc);border-color:var(--acc);color:#fff}
+  button.sec{background:#262e2b;border-color:var(--line)} button.bad{background:var(--bad);border-color:var(--bad)}
+  .pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+  .ok{background:#1f3b2e;color:#7de0ae} .err{background:#471d18;color:#ff9488}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin:0 0 10px">
+      <div><h1>Ferrofluid Clock</h1><div style="color:var(--mut);font-size:12px">ESP32 Dual-Core • 20 kHz DMA • 8 A Barrel Rail</div></div>
+      <span id="badge" class="pill ok">CONNECTING</span>
+    </div>
+    <div id="face" class="clock">--:--</div>
+    <div class="grid" style="margin-top:12px">
+      <div class="stat"><span>+12 V Rail</span><b id="rail">-- V</b></div>
+      <div class="stat"><span>Est. Current</span><b id="amps">-- A</b></div>
+      <div class="stat"><span>Coil Power</span><b id="watts">-- W</b></div>
+      <div class="stat"><span>Mode / /OE</span><b id="mode">--</b></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Tuning &amp; Time Settings</h2>
+    <div class="row"><label>Hold Duty (%)</label><input id="hold" type="range" min="10" max="100" step="5" value="30" oninput="holdOut.textContent=this.value+'%'"><span id="holdOut">30%</span></div>
+    <div class="row"><label>Max Duty Cap (%)</label><input id="maxd" type="range" min="30" max="100" step="5" value="100" oninput="maxOut.textContent=this.value+'%'"><span id="maxOut">100%</span></div>
+    <div class="row"><label>Cascade Overlap</label><input id="ovl" type="number" min="20" max="500" step="10" value="110" style="width:90px"><span>ms</span></div>
+    <div class="row"><label>Clock Format</label><select id="fmt"><option value="0">12-Hour (HH:MM)</option><option value="1">24-Hour (HH:MM)</option></select></div>
+    <div class="row"><label>POSIX Time Zone</label><input id="tz" value="EST5EDT,M3.2.0,M11.1.0" style="flex:1;min-width:200px"></div>
+    <div class="row">
+      <button onclick="saveCfg()">Save to NVS</button>
+      <button class="sec" onclick="post('/api/time',{epoch:Math.floor(Date.now()/1000)})">Sync Browser Time</button>
+      <button class="sec" onclick="post('/api/sweep',{})">Pool Sweep</button>
+      <button class="sec" onclick="post('/api/resume',{})">Resume Clock</button>
+      <button class="bad" onclick="post('/api/estop',{active:true})">E-STOP</button>
+      <button class="sec" onclick="post('/api/clear',{})">Clear Faults</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Bench Coil Test (0–31) &amp; OTA</h2>
+    <div class="row">
+      <label>Single Coil</label>
+      <input id="ch" type="number" min="0" max="31" value="8" style="width:76px">
+      <input id="cduty" type="number" min="0" max="100" step="5" value="50" style="width:80px"><span>%</span>
+      <button class="sec" onclick="post('/api/test',{ch:+ch.value,duty:+cduty.value})">Drive Ch</button>
+      <button class="sec" onclick="post('/api/test',{all:true,duty:+cduty.value})">Drive All 32</button>
+    </div>
+    <div class="row">
+      <label>OTA Firmware (.bin)</label>
+      <input id="otaFile" type="file" accept=".bin">
+      <button class="sec" onclick="uploadOta()">Flash OTA</button>
+      <span id="otaMsg" style="font-size:12px;color:var(--mut)"></span>
+    </div>
+  </div>
+</div>
+<script>
+let cfgSynced=false;
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(poll);
+async function poll(){
+  try{
+    const d=await (await fetch('/api/status')).json();
+    const f=v=>v<0?' ':String(v);
+    face.textContent=f(d.digits[0])+f(d.digits[1])+':'+f(d.digits[2])+f(d.digits[3]);
+    rail.textContent=d.rail_v.toFixed(2)+' V';
+    amps.textContent=d.est_amps.toFixed(2)+' A';
+    watts.textContent=d.est_watts.toFixed(1)+' W';
+    mode.textContent=d.mode.toUpperCase()+' / '+(d.oe_enabled?'ON':'OFF');
+    badge.textContent=d.faults===0?'OK':'FAULT 0x'+d.faults.toString(16);
+    badge.className='pill '+(d.faults===0?'ok':'err');
+    if(!cfgSynced){
+      hold.value=d.hold_pct; holdOut.textContent=d.hold_pct+'%';
+      maxd.value=d.max_pct; maxOut.textContent=d.max_pct+'%';
+      ovl.value=d.overlap_ms; fmt.value=d.use_24h?'1':'0';
+      cfgSynced=true;
+    }
+  }catch(e){badge.textContent='OFFLINE';badge.className='pill err';}
+}
+function saveCfg(){
+  post('/api/config',{hold_pct:+hold.value,max_pct:+maxd.value,overlap_ms:+ovl.value,use_24h:fmt.value==='1',tz:tz.value});
+}
+async function uploadOta(){
+  const f=otaFile.files[0]; if(!f)return;
+  otaMsg.textContent='Uploading...';
+  const r=await fetch('/api/ota',{method:'POST',body:f});
+  otaMsg.textContent=r.ok?'Flashed! Rebooting...':'OTA failed ('+r.status+')';
+}
+poll(); setInterval(poll,1000);
+</script>
+</body>
+</html>
